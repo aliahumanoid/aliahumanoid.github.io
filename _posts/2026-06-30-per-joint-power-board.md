@@ -2,6 +2,7 @@
 title: "Per-joint power board"
 date: 2026-06-30 # month only (date_precision: month); the day just keeps the approved row order
 date_precision: month
+last_modified_at: 2026-11-03 # the day this entry was written on the site (feed updated, sitemap lastmod); set to the go-live day at go-live
 kind: bench
 evidence: hardware
 summary: "End to end on the bench, 0.08° closed-loop tracking error. Known issue: the motor rail can sag when the board is touched or its gate node is contaminated."

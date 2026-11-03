@@ -1,7 +1,8 @@
 ---
 title: "Hip, three axes on one controller"
-date: 2026-09-01
+date: 2026-09-01 # month only (date_precision: month); the day just keeps the approved row order
 date_precision: month
+last_modified_at: 2026-11-03 # the day this entry was written on the site (feed updated, sitemap lastmod); set to the go-live day at go-live
 kind: bench
 evidence: hardware
 joints: ["Hip"]

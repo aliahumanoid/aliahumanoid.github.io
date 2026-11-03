@@ -1,8 +1,12 @@
 # Built by GitHub Pages (Jekyll). Plugins: only from the Pages whitelist.
 # Frozen, never processed: notes/deterministic-boot-offset-reconstruction.html,
 # style.css and assets/logo.png have no front matter, so Jekyll copies them byte for byte.
+# feed.xml, sitemap.xml and the share metadata (_includes/meta.html) are our own templates, not
+# jekyll-feed, jekyll-sitemap and jekyll-seo-tag: an entry dated to the month only must never show
+# an invented day. theme: null keeps the Pages default theme, which loads jekyll-seo-tag, out.
 
 title: "Alia — Humanoid Design"
+title_short: "Alia"
 description: "A research project. We are building humanoid mechanics inside real human proportions, starting with the lower body. It is not a commercial product."
 url: "https://aliahumanoid.com"
 baseurl: ""
@@ -22,13 +26,8 @@ image:
 markdown: kramdown
 permalink: /updates/:year/:month/:title/
 
-plugins:
-  - jekyll-feed
-  - jekyll-seo-tag
-  - jekyll-sitemap
-
-feed:
-  path: feed.xml
+theme: null
+plugins: []
 
 defaults:
   - scope:

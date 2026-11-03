@@ -1,8 +1,15 @@
-{%- comment -%}Entry date by date_precision: day (default) «27 Aug 2026», month «Aug 2026», year «2026». Optional precision= overrides the entry's.{%- endcomment -%}
-{%- assign e = include.entry -%}
-{%- assign prec = include.precision | default: e.date_precision -%}
-{%- case prec -%}
-{%- when "month" -%}<time datetime="{{ e.date | date: '%Y-%m' }}">{{ e.date | date: '%b %Y' }}</time>
-{%- when "year" -%}<time datetime="{{ e.date | date: '%Y' }}">{{ e.date | date: '%Y' }}</time>
-{%- else -%}<time datetime="{{ e.date | date: '%Y-%m-%d' }}">{{ e.date | date: '%-d %b %Y' }}</time>
+{%- comment -%}
+Entry date by date_precision: day (or none) «27 Aug 2026», month «Aug 2026», year «2026».
+Optional precision= can only make the date coarser (a card may show a day entry by month), never finer.
+Any other date_precision stops the build: a typo must never print the placeholder day of a month-only entry.
+{%- endcomment -%}
+{%- assign edt_e = include.entry -%}
+{%- assign edt_prec = edt_e.date_precision | default: "day" -%}
+{%- if include.precision == "month" and edt_prec == "day" -%}{%- assign edt_prec = "month" -%}{%- endif -%}
+{%- if include.precision == "year" -%}{%- assign edt_prec = "year" -%}{%- endif -%}
+{%- case edt_prec -%}
+{%- when "day" -%}<time datetime="{{ edt_e.date | date: '%Y-%m-%d' }}">{{ edt_e.date | date: '%-d %b %Y' }}</time>
+{%- when "month" -%}<time datetime="{{ edt_e.date | date: '%Y-%m' }}">{{ edt_e.date | date: '%b %Y' }}</time>
+{%- when "year" -%}<time datetime="{{ edt_e.date | date: '%Y' }}">{{ edt_e.date | date: '%Y' }}</time>
+{%- else -%}{% include ERROR-unknown-date_precision.html %}
 {%- endcase -%}

@@ -1,0 +1,77 @@
+---
+layout: null
+permalink: /feed.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+{%- comment -%}
+Our own Atom feed, in place of jekyll-feed: an entry dated to the month only never gets an invented day.
+Dates from _includes/entry-dates.html: <published> only with date_precision day; <updated> = the latest true day.
+A day is written at 10:00 UTC, so readers from UTC-10 to UTC+13 see the same calendar day.
+Entry ids are the entry URLs (no day in them). <content> repeats, in the page's order, what the entry page
+shows around its body: evidence and date, the backfilled line, corrections, summary, the simulation label, links.
+{%- endcomment -%}
+{%- assign feed_upd = "" -%}
+{%- for post in site.posts -%}
+  {%- include entry-dates.html entry=post -%}
+  {%- if ed_upd > feed_upd -%}{%- assign feed_upd = ed_upd -%}{%- endif -%}
+{%- endfor %}
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="{{ site.lang }}">
+  <title>{{ site.title | xml_escape }}</title>
+  <subtitle>{{ site.description | xml_escape }}</subtitle>
+  <link rel="self" type="application/atom+xml" href="{{ '/feed.xml' | absolute_url }}"/>
+  <link rel="alternate" type="text/html" href="{{ '/updates/' | absolute_url }}"/>
+  <id>{{ '/feed.xml' | absolute_url }}</id>
+  <updated>{{ feed_upd }}T10:00:00Z</updated>
+  <author>
+    <name>{{ site.title | xml_escape }}</name>
+    <uri>{{ '/' | absolute_url }}</uri>
+  </author>
+  <icon>{{ '/favicon-192.png' | absolute_url }}</icon>
+{%- for post in site.posts %}
+  {%- include entry-dates.html entry=post -%}
+  {%- capture body -%}
+<p>{% include entry-badge.html entry=post %} · {% include entry-date.html entry=post %}</p>
+{%- if post.backfilled %}
+<p>Backfilled: written in {% if post.backfilled == true %}<span class="tv">[Month YYYY]</span>{% else %}{{ post.backfilled }}{% endif %} from the public record of that date.</p>
+{%- endif %}
+{%- if post.corrections and post.corrections.size > 0 %}
+<h2>Correction</h2>
+<ul>
+{%- for c in post.corrections %}
+<li>{{ c.date | date: "%-d %b %Y" }}: {{ c.text }}</li>
+{%- endfor %}
+</ul>
+{%- endif %}
+<p>{{ post.summary }}</p>
+{%- if post.evidence == "simulation" %}
+<p>Simulation, not hardware. Built on the open-source mjlab framework, with BeyondMimic-style motion tracking.</p>
+{%- endif %}
+{{ post.content }}
+{%- if post.links and post.links.size > 0 %}
+<h2>Links</h2>
+<ul>
+{%- for l in post.links %}
+{%- assign first = l.url | slice: 0 %}
+<li><a href="{% if first == '/' %}{{ l.url | absolute_url }}{% else %}{{ l.url }}{% endif %}">{{ l.text }}</a></li>
+{%- endfor %}
+</ul>
+{%- endif %}
+  {%- endcapture %}
+  <entry>
+    <title>{{ post.title | xml_escape }}</title>
+    <link rel="alternate" type="text/html" href="{{ post.url | absolute_url }}"/>
+    <id>{{ post.url | absolute_url }}</id>
+    {%- if ed_pub != "" %}
+    <published>{{ ed_pub }}T10:00:00Z</published>
+    {%- endif %}
+    <updated>{{ ed_upd }}T10:00:00Z</updated>
+    <summary>{{ post.description | default: post.summary | strip_html | normalize_whitespace | xml_escape }}</summary>
+    <content type="html" xml:base="{{ post.url | absolute_url }}">{{ body | xml_escape }}</content>
+    {%- assign share = post.image.share | default: post.image.path %}
+    {%- if share %}
+    <media:thumbnail url="{{ share | absolute_url }}"/>
+    {%- endif %}
+  </entry>
+{%- endfor %}
+</feed>

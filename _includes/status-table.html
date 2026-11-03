@@ -15,16 +15,16 @@ Params (optional): labelledby = id of the section heading; without it the table 
 </tr>
 </thead>
 <tbody>
-{%- for p in st.parts %}
-{%- assign s = st.states | where: "key", p.state | first %}
-{%- assign last = p.state_label | slice: -1, 1 %}
+{%- for stt_p in st.parts %}
+{%- assign stt_s = st.states | where: "key", stt_p.state | first %}
+{%- assign stt_last = stt_p.state_label | slice: -1, 1 %}
 {%- assign st_post = nil %}
-{%- if p.entry and p.entry != "" %}{% assign st_post = site.posts | where_exp: "x", "x.path contains p.entry" | first %}{% endif %}
+{%- if stt_p.entry and stt_p.entry != "" %}{% assign st_post = site.posts | where_exp: "x", "x.path contains stt_p.entry" | first %}{% endif %}
 <tr>
-<th scope="row">{{ p.name }}</th>
-<td><span class="state-sym" aria-hidden="true">{{ s.symbol }}</span>{% if st_post %}<a href="{{ st_post.url | relative_url }}"><strong>{{ p.state_label }}</strong></a>{% else %}<strong>{{ p.state_label }}</strong>{% endif %}{% if p.detail and p.detail != "" %}{% if last == "." %} {% else %}, {% endif %}{{ p.detail }}{% endif %}</td>
-<td class="num">{% if p.dof and p.dof != "" %}{{ p.dof }}{% else %}<span aria-hidden="true">—</span>{% endif %}</td>
-<td>{% if p.drive and p.drive != "" %}{{ p.drive }}{% else %}<span aria-hidden="true">—</span>{% endif %}</td>
+<th scope="row">{{ stt_p.name }}</th>
+<td><span class="state-sym" aria-hidden="true">{{ stt_s.symbol }}</span>{% if st_post %}<a href="{{ st_post.url | relative_url }}"><strong>{{ stt_p.state_label }}</strong></a>{% else %}<strong>{{ stt_p.state_label }}</strong>{% endif %}{% if stt_p.detail and stt_p.detail != "" %}{% if stt_last == "." %} {% else %}, {% endif %}{{ stt_p.detail }}{% endif %}</td>
+<td class="num">{% if stt_p.dof and stt_p.dof != "" %}{{ stt_p.dof }}{% else %}<span aria-hidden="true">—</span>{% endif %}</td>
+<td>{% if stt_p.drive and stt_p.drive != "" %}{{ stt_p.drive }}{% else %}<span aria-hidden="true">—</span>{% endif %}</td>
 </tr>
 {%- endfor %}
 </tbody>

@@ -1,6 +1,25 @@
+---
+layout: null
+permalink: /sitemap.xml
+sitemap: false
+---
 <?xml version="1.0" encoding="UTF-8"?>
+{%- comment -%}
+Our own sitemap, in place of jekyll-sitemap: an entry dated to the month only never gets an invented day.
+Entries: <lastmod> = their latest true day (_includes/entry-dates.html). Pages: no <lastmod>.
+The frozen note is a static file (no front matter): its <lastmod> is the day it was published, fixed here.
+{%- endcomment %}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aliahumanoid.com/</loc><lastmod>2026-07-18</lastmod></url>
-  <url><loc>https://aliahumanoid.com/notes/</loc><lastmod>2026-07-18</lastmod></url>
-  <url><loc>https://aliahumanoid.com/notes/deterministic-boot-offset-reconstruction.html</loc><lastmod>2026-07-18</lastmod></url>
+{%- for p in site.html_pages %}
+  {%- unless p.sitemap == false %}
+  <url><loc>{{ p.url | replace: "/index.html", "/" | absolute_url | xml_escape }}</loc></url>
+  {%- endunless %}
+{%- endfor %}
+  <url><loc>{{ '/notes/deterministic-boot-offset-reconstruction.html' | absolute_url }}</loc><lastmod>2026-07-18</lastmod></url>
+{%- for post in site.posts %}
+  {%- unless post.sitemap == false %}
+  {%- include entry-dates.html entry=post %}
+  <url><loc>{{ post.url | absolute_url | xml_escape }}</loc><lastmod>{{ ed_upd }}</lastmod></url>
+  {%- endunless %}
+{%- endfor %}
 </urlset>

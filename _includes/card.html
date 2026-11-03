@@ -8,32 +8,32 @@ Optional front matter (card copy differs from the entry copy): card.title, card.
 card.show_date: false (the summary already names the date), card.date_precision (e.g. month).
 Front matter entry_page: true = the entry has a full page («Read the entry →»); otherwise «All updates →».
 {%- endcomment -%}
-{%- assign e = include.entry -%}
-{%- assign lvl = include.level | default: 4 -%}
-{%- assign t = e.card.title | default: e.title -%}
-{%- assign tl = t | slice: -1, 1 -%}
-{%- assign s = e.card.summary | default: e.summary -%}
-{%- assign note_url = nil -%}
-{%- if e.kind == "note" and e.links -%}{%- assign note_url = e.links.first.url -%}{%- unless note_url contains "://" -%}{%- assign note_url = note_url | relative_url -%}{%- endunless -%}{%- endif -%}
+{%- assign card_e = include.entry -%}
+{%- assign card_lvl = include.level | default: 4 -%}
+{%- assign card_t = card_e.card.title | default: card_e.title -%}
+{%- assign card_tl = card_t | slice: -1, 1 -%}
+{%- assign card_s = card_e.card.summary | default: card_e.summary -%}
+{%- assign card_note_url = nil -%}
+{%- if card_e.kind == "note" and card_e.links -%}{%- assign card_note_url = card_e.links.first.url -%}{%- unless card_note_url contains "://" -%}{%- assign card_note_url = card_note_url | relative_url -%}{%- endunless -%}{%- endif -%}
 <article class="card{% if include.disclose %} card-disclose{% endif %}">
 {%- if include.disclose %}
 <details{% if include.disclose == "open" %} open{% endif %}>
 <summary>
 {%- endif %}
-<span class="card-meta">{% include entry-badge.html entry=e %}{% unless e.card.show_date == false %} · {% include entry-date.html entry=e precision=e.card.date_precision %}{% endunless %}</span>
-<h{{ lvl }} class="card-title">{% if include.disclose %}{{ t }}{% unless tl == "." %}.{% endunless %}{% else %}<a href="{{ e.url | relative_url }}">{{ t }}{% unless tl == "." %}.{% endunless %}</a>{% endif %}</h{{ lvl }}>
+<span class="card-meta">{% include entry-badge.html entry=card_e %}{% unless card_e.card.show_date == false %} · {% include entry-date.html entry=card_e precision=card_e.card.date_precision %}{% endunless %}</span>
+<h{{ card_lvl }} class="card-title">{% if include.disclose %}{{ card_t }}{% unless card_tl == "." %}.{% endunless %}{% else %}<a href="{{ card_e.url | relative_url }}">{{ card_t }}{% unless card_tl == "." %}.{% endunless %}</a>{% endif %}</h{{ card_lvl }}>
 {%- if include.disclose %}
 </summary>
 <div class="card-body">
 {%- endif %}
-{%- if e.image.slot and include.image != "no" %}
-<div class="card-img">{% include media-img.html slot=e.image.slot alt=e.image.alt sizes="(min-width: 64rem) 30rem, 100vw" %}</div>
+{%- if card_e.image.slot and include.image != "no" %}
+<div class="card-img">{% include media-img.html slot=card_e.image.slot alt=card_e.image.alt sizes="(min-width: 64rem) 30rem, 100vw" %}</div>
 {%- endif %}
-<p class="card-text">{{ s }}</p>
-{%- if note_url %}
-<a class="card-link" href="{{ note_url }}">Read the note →</a>
-{%- elsif include.disclose and e.entry_page %}
-<a class="card-link" href="{{ e.url | relative_url }}">Read the entry →</a>
+<p class="card-text">{{ card_s }}</p>
+{%- if card_note_url %}
+<a class="card-link" href="{{ card_note_url }}">Read the note →</a>
+{%- elsif include.disclose and card_e.entry_page %}
+<a class="card-link" href="{{ card_e.url | relative_url }}">Read the entry →</a>
 {%- elsif include.disclose %}
 <a class="card-link" href="{{ '/updates/' | relative_url }}">All updates →</a>
 {%- endif %}
