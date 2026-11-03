@@ -1,0 +1,32 @@
+{%- comment -%}
+Parts table from site.data.status.parts. Real <table> in a frame that scrolls sideways on its own,
+so the page never does (table min-width 34rem). State is the second column: symbol + text.
+Params (optional): labelledby = id of the section heading; without it the table is named by aria-label.
+{%- endcomment -%}
+{%- assign st = site.data.status -%}
+<div class="table-frame" tabindex="0" role="region" {% if include.labelledby %}aria-labelledby="{{ include.labelledby }}"{% else %}aria-label="Where things stand"{% endif %}>
+<table class="data-table status-table"{% if include.labelledby %} aria-labelledby="{{ include.labelledby }}"{% else %} aria-label="Where things stand"{% endif %}>
+<thead>
+<tr>
+<th scope="col">Part</th>
+<th scope="col">State</th>
+<th scope="col">DOF</th>
+<th scope="col">How it is driven</th>
+</tr>
+</thead>
+<tbody>
+{%- for p in st.parts %}
+{%- assign s = st.states | where: "key", p.state | first %}
+{%- assign last = p.state_label | slice: -1, 1 %}
+{%- assign st_post = nil %}
+{%- if p.entry and p.entry != "" %}{% assign st_post = site.posts | where_exp: "x", "x.path contains p.entry" | first %}{% endif %}
+<tr>
+<th scope="row">{{ p.name }}</th>
+<td><span class="state-sym" aria-hidden="true">{{ s.symbol }}</span>{% if st_post %}<a href="{{ st_post.url | relative_url }}"><strong>{{ p.state_label }}</strong></a>{% else %}<strong>{{ p.state_label }}</strong>{% endif %}{% if p.detail and p.detail != "" %}{% if last == "." %} {% else %}, {% endif %}{{ p.detail }}{% endif %}</td>
+<td class="num">{% if p.dof and p.dof != "" %}{{ p.dof }}{% else %}<span aria-hidden="true">—</span>{% endif %}</td>
+<td>{% if p.drive and p.drive != "" %}{{ p.drive }}{% else %}<span aria-hidden="true">—</span>{% endif %}</td>
+</tr>
+{%- endfor %}
+</tbody>
+</table>
+</div>

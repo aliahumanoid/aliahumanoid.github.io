@@ -1,372 +1,225 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alia – Humanoid Design | Mechanics. Form. Motion.</title>
-    <meta name="description" content="Phase 0 public validation of lower-body humanoid mechanics. Technical progress, evidence, and design logs shared transparently.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="canonical" href="https://aliahumanoid.com/">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Alia – Humanoid Design | Mechanics. Form. Motion.">
-    <meta property="og:description" content="Phase 0 public validation of lower-body humanoid mechanics. Tendon-driven actuation inside real human proportions — evidence first.">
-    <meta property="og:url" content="https://aliahumanoid.com/">
-    <meta property="og:image" content="https://aliahumanoid.com/assets/human-scale-overlay-lateral.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@AliaHumanoid">
-    <meta name="twitter:title" content="Alia – Humanoid Design">
-    <meta name="twitter:description" content="Phase 0 public validation of lower-body humanoid mechanics. Evidence first.">
-    <meta name="twitter:image" content="https://aliahumanoid.com/assets/human-scale-overlay-lateral.png">
-    <link rel="stylesheet" href="style.css?v=20260718">
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="manifest" href="site.webmanifest">
-    <meta name="theme-color" content="#1a2332">
-</head>
-<body class="fade-in">
-    <header>
-        <nav>
-            <a href="index.html" class="logo">
-                <img src="assets/logo.png" alt="Alia - Humanoid Design" />
-            </a>
-            
-            <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            
-            <ul class="nav-links">
-                <li><a href="#about">ABOUT</a></li>
-                <li><a href="#approach">APPROACH</a></li>
-                <li><a href="#roadmap">ROADMAP</a></li>
-                <li><a href="#media">MEDIA</a></li>
-                <li><a href="notes/">NOTES</a></li>
-                <li><a href="#contact">CONTACT</a></li>
-            </ul>
-        </nav>
-    </header>
+---
+layout: default
+title: Home
+description: "We design tendon-driven joints that fit inside the envelope of a human leg, test them one at a time on the bench, and publish what we find: dated results, the conditions behind every number, and what does not work yet."
+sheet: Home
+permalink: /
+---
+{%- assign s = site.data.status -%}
+{%- assign hero = nil -%}
+{%- if s.hero_entry -%}
+  {%- assign hero = site.posts | where_exp: "p", "p.path contains s.hero_entry" | first -%}
+{%- endif -%}
+{%- unless hero -%}
+  {%- for p in site.posts -%}{%- assign d = p.date | date: "%Y-%m-%d" -%}{%- if d == "2026-08-27" and p.shown == "hardware" -%}{%- assign hero = p -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- endunless -%}
+{%- if hero -%}{%- assign hero_url = hero.url | relative_url -%}{%- else -%}{%- assign hero_url = '/updates/' | relative_url -%}{%- endif -%}
+{%- assign media = '/assets/media/' | relative_url -%}
+<div class="home">
 
-    <!-- Phase 0 Disclaimer Banner -->
-    <div class="phase-banner">
-        <div class="phase-banner-content">
-            <span class="phase-badge">Phase 0</span>
-            <span class="phase-text phase-text-full">Public lower-body validation. Follow progress, review evidence, report findings.</span>
-            <span class="phase-text phase-text-short">Validation in public. Evidence first.</span>
-        </div>
+<section class="band home-hero" aria-labelledby="hero-h">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="hero-kicker">Research project · Phase 0 · Lower body on the bench</p>
+      <h1 id="hero-h">Humanoid mechanics inside real human proportions.</h1>
+      <p class="lede">We design tendon-driven joints that fit inside the envelope of a human leg, test them one at a time on the bench, and publish what we find: dated results, the conditions behind every number, and what does not work yet.</p>
+      <ul class="proof" aria-label="Proof line">
+        <li><span class="sym" aria-hidden="true">✓</span><span>Ankle and knee validated on the bench</span></li>
+        <li><span class="sym" aria-hidden="true">◐</span><span>Hip on the bench</span></li>
+        <li><span class="sym" aria-hidden="true">⬚</span><span>Walking: simulation only</span></li>
+      </ul>
+      <p class="hero-note">Research project, not a commercial product.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="{{ '/status/' | relative_url }}">See the evidence</a>
+        <a class="btn btn-secondary" href="https://github.com/aliahumanoid/alia-humanoid-core">Inspect the repository ↗</a>
+      </div>
+      <p class="hero-follow">Follow updates: <a href="{{ '/feed.xml' | relative_url }}">feed</a> · <a href="https://www.youtube.com/@aliahumanoid">YouTube</a> · <a href="https://x.com/AliaHumanoid">X</a></p>
+    </div>
+    <figure class="fig hero-fig">
+      <div class="dim" aria-hidden="true">FIG. 1</div>
+      <div class="frame">
+        <img src="{{ media }}hip_poster_169-800.webp" width="1080" height="608" alt="The right hip prototype on the bench: close-up of the tendon pulley and the thigh mount." fetchpriority="high">
+      </div>
+      {%- capture hero_cap %}Right hip, two tendon-driven axes · Bench, free swing, no external load · <span class="tv">[speed TO VERIFY]</span> · Aug 2026 · <a href="{{ hero_url }}">Numbers →</a>{% endcapture %}
+      <figcaption>{% include caption-rail.html kind="hardware" text=hero_cap %}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="roadmap" class="home-sec" aria-labelledby="status-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sheet-no" aria-hidden="true">01</span>
+      <h2 id="status-h">Where things stand</h2>
+      <span class="sec-rule" aria-hidden="true"></span>
+    </div>
+    <p class="meta-line"><span>Last updated {% if s.updated contains "YYYY" %}<span class="tv">{{ s.updated }}</span>{% elsif s.updated %}<time datetime="{{ s.updated | date: '%Y-%m-%d' }}">{{ s.updated | date: '%Y-%m-%d' }}</time>{% else %}<span class="tv">[TO VERIFY last updated]</span>{% endif %}</span><span aria-hidden="true">·</span><a href="{{ '/status/' | relative_url }}">Full status →</a></p>
+    <p><strong>Phase 0: public lower-body validation.</strong> We validate one joint at a time on the bench before we put them together.</p>
+    {% include status-table.html %}
+    <div class="status-foot">
+      <p><strong>Next, in order, no dates:</strong> results of the three hip axes together, with the next Joint Design Log; then the hip mounted into the full right leg.</p>
+      <p class="meta-line"><span>{{ s.licence_line | default: "Software: GPLv3 · Hardware files: CC BY-NC-ND 4.0, opening in validation-gated steps" }}</span><span aria-hidden="true">·</span><a href="{{ '/project/#licences' | relative_url }}">Licences →</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="shown" class="home-sec" aria-labelledby="shown-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sheet-no" aria-hidden="true">02</span>
+      <h2 id="shown-h">What we have shown</h2>
+      <span class="sec-rule" aria-hidden="true"></span>
+    </div>
+    <p class="sec-intro">Every result carries its conditions. Hardware and simulation are kept apart. Each card links to a dated entry with the full numbers and what did not work.</p>
+
+    <div class="shown-hw">
+      <h3 class="label">On hardware</h3>
+      <div class="card-list">
+        {%- assign hw = site.posts | where: "shown", "hardware" | sort: "card_order" %}
+        {%- for post in hw %}
+        {% include card.html entry=post disclose="closed" image="no" %}
+        {%- endfor %}
+      </div>
     </div>
 
-    <main>
-        <section class="hero">
-            <div class="hero-container">
-                <div class="hero-top">
-                    <div class="hero-image">
-                        <img src="assets/hero.png" alt="Alia humanoid robot wireframe design" />
-                    </div>
-                    
-                    <div class="hero-content">
-                        <p class="hero-kicker">
-                            Latest: <a href="https://x.com/AliaHumanoid/status/2092992852150108425" target="_blank" rel="noopener noreferrer">Hip on the bench — first run at natural walking speed</a> (Aug 2026).
-                        </p>
-                        <h1>Humanoid Mechanics<br>Inside Human Proportions</h1>
-                        
-                        <p class="hero-description">
-                            Tendon-driven actuation inside real human dimensions. Phase 0 public evidence covers ankle and knee mechanics and the hip on the bench: the tendon-driven hip tracks a gait-like trajectory at natural walking speed, and its roll motor is now integrated for the first 3-DOF runs.
-                        </p>
-
-                        <div class="hero-proof">
-                            <span>Ankle + knee validated; hip on the bench</span>
-                            <span>Walking: simulation only</span>
-                            <span>Method notes published as prior art</span>
-                        </div>
-
-                        <div class="btn-group">
-                            <a href="https://youtu.be/4jU5Na2z-s8" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Watch Joint Log #002</a>
-                            <a href="https://github.com/aliahumanoid/alia-humanoid-core" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Review Repository</a>
-                            <a href="https://github.com/aliahumanoid/alia-humanoid-core/issues" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Report Findings</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="hero-photos-grid">
-                    <div class="hero-photo-item" data-photo="1">
-                        <img src="assets/lower-leg-human-scale.png" alt="Lower leg assembly - human scale comparison" />
-                    </div>
-                    <div class="hero-photo-item" data-photo="2">
-                        <img src="assets/ankle-assembly-isometric.png" alt="Ankle assembly - isometric view" />
-                    </div>
-                    <div class="hero-photo-item" data-photo="3">
-                        <img src="assets/human-scale-overlay-lateral.png" alt="Human scale overlay - lateral view" />
-                    </div>
-                    <div class="hero-photo-item" data-photo="4">
-                        <img src="assets/ankle-cutaway-internal.png" alt="Ankle cutaway - internal mechanisms" />
-                    </div>
-                    <div class="hero-photo-item" data-photo="5">
-                        <img src="assets/knee-human-scale-overlay-annotated.png" alt="Knee design overlay - human scale comparison" />
-                    </div>
-                    <div class="hero-photo-item" data-photo="6">
-                        <img src="assets/knee-assembly-annotated.png" alt="Knee assembly - annotated internal layout" />
-                    </div>
-                </div>
-                
-                <!-- Expanded photo views -->
-                <div id="expanded-1" class="hero-photo-expanded" onclick="closeExpanded()">
-                    <img src="assets/lower-leg-human-scale.png" alt="Lower leg assembly - human scale comparison" />
-                </div>
-                <div id="expanded-2" class="hero-photo-expanded" onclick="closeExpanded()">
-                    <img src="assets/ankle-assembly-isometric.png" alt="Ankle assembly - isometric view" />
-                </div>
-                <div id="expanded-3" class="hero-photo-expanded" onclick="closeExpanded()">
-                    <img src="assets/human-scale-overlay-lateral.png" alt="Human scale overlay - lateral view" />
-                </div>
-                <div id="expanded-4" class="hero-photo-expanded" onclick="closeExpanded()">
-                    <img src="assets/ankle-cutaway-internal.png" alt="Ankle cutaway - internal mechanisms" />
-                </div>
-                <div id="expanded-5" class="hero-photo-expanded" onclick="closeExpanded()">
-                    <img src="assets/knee-human-scale-overlay-annotated.png" alt="Knee design overlay - human scale comparison" />
-                </div>
-                <div id="expanded-6" class="hero-photo-expanded" onclick="closeExpanded()">
-                    <img src="assets/knee-assembly-annotated.png" alt="Knee assembly - annotated internal layout" />
-                </div>
-                
-                <div class="hero-media-bottom">
-                    <div class="hero-media-side">
-                        <img src="assets/prototype-photo-full-leg.jpg" alt="Prototype photo - full leg assembly" loading="lazy" />
-                        <p class="media-caption">Full leg prototype assembly</p>
-                    </div>
-                    <a href="https://youtu.be/1Z9GlTnYEFs" class="hero-media-side media-link" target="_blank" rel="noopener noreferrer">
-                        <video autoplay loop muted playsinline preload="metadata" aria-label="Right ankle prototype - 2-DOF motion test">
-                            <source src="assets/ankle-motion-demo.mp4" type="video/mp4">
-                        </video>
-                        <p class="media-caption">Right ankle prototype — 2-DOF motion test</p>
-                    </a>
-                    <a href="https://youtu.be/4jU5Na2z-s8" class="hero-media-side media-link" target="_blank" rel="noopener noreferrer">
-                        <video autoplay loop muted playsinline preload="metadata" aria-label="Right knee prototype - 1-DOF motion test">
-                            <source src="assets/knee-motion-demo.mp4" type="video/mp4">
-                        </video>
-                        <p class="media-caption">Right knee prototype — 1-DOF motion test</p>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section id="about" class="section">
-            <div class="container">
-                <h2>About Alia</h2>
-                <p>Building humanoid mechanics inside real human proportions is hard. Accurate dimensions. Mechanics hidden inside. No compromises on form. This is not a commercial product; it is iterative engineering work documented in public as the lower body is validated step by step.</p>
-                <p><strong>Evidence:</strong> Joint Design Logs <a href="https://youtu.be/1Z9GlTnYEFs" target="_blank" rel="noopener noreferrer">#001 (Ankle)</a> and <a href="https://youtu.be/4jU5Na2z-s8" target="_blank" rel="noopener noreferrer">#002 (Knee)</a> with technical breakdowns and validation notes · <a href="notes/">Technical notes</a> published as prior art · <a href="https://x.com/AliaHumanoid/status/2092992852150108425" target="_blank" rel="noopener noreferrer">hip on the bench</a> (Aug 2026).</p>
-                <p><strong>Phase 0 – public since Oct 31, 2025.</strong> Lower-body documentation is public: STL files, electronics board files, joint-controller firmware, host software, and technical specs. The current surface is for reviewing evidence and following validation, not for broad hardware collaboration yet.</p>
-                <p>Review the <a href="https://github.com/aliahumanoid/alia-humanoid-core" target="_blank" rel="noopener noreferrer">repository on GitHub</a>, read the <a href="https://github.com/aliahumanoid/alia-humanoid-core/blob/main/PUBLIC_UPDATES.md" target="_blank" rel="noopener noreferrer">public milestones</a>, or open an <a href="https://github.com/aliahumanoid/alia-humanoid-core/issues" target="_blank" rel="noopener noreferrer">issue</a> if you have a precise question or finding.</p>
-            </div>
-        </section>
-
-        <!-- Approach Section -->
-        <section id="approach" class="section section-dark">
-            <div class="container">
-                <h2>Technical Focus</h2>
-                <div class="approach-grid">
-                    <div class="approach-item">
-                        <h3>Real Human Proportions</h3>
-                        <p>Accurate anatomical dimensions as the primary constraint. Mechanics must fit inside, not the other way around.</p>
-                    </div>
-                    <div class="approach-item">
-                        <h3>Tendon-Driven Actuation</h3>
-                        <p>Cables routing torque through the structure, inspired by biological systems. Motors placed strategically, force transmitted via tendons.</p>
-                    </div>
-                    <div class="approach-item">
-                        <h3>Transparent Documentation</h3>
-                        <p>What works and what doesn't, all out in the open as we learn. No shortcuts. Just iterative work.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Roadmap Section -->
-        <section id="roadmap" class="section">
-            <div class="container">
-                <h2>Current Release Path</h2>
-                <p class="roadmap-intro">Phase 0 is about making the lower body technically credible in public: validate joints individually, document limits honestly, and move toward stronger integrated lower-body evidence before widening the collaboration surface.</p>
-                <div class="roadmap-grid">
-                    <div class="roadmap-phase">
-                        <div class="phase-number">Phase 0</div>
-                        <h3>Public Validation</h3>
-                        <p class="phase-status">Status: Active</p>
-                        <p>STL files, electronics, firmware, host software, and design logs are public. Current focus: the 3-DOF hip on the bench, then the full right leg and integrated lower-body motion under repeatable test conditions.</p>
-                    </div>
-                    <div class="roadmap-phase">
-                        <div class="phase-number">Next</div>
-                        <h3>STEP Release</h3>
-                        <p class="phase-status">Status: Validation-gated</p>
-                        <p>STEP files and broader manufacturing documentation are the next release step, planned only once lower-body validation is stronger. Hardware roadmap details live in the repository.</p>
-                    </div>
-                    <div class="roadmap-phase">
-                        <div class="phase-number">Later</div>
-                        <h3>Full CAD + Broader Collaboration</h3>
-                        <p class="phase-status">Status: Future</p>
-                        <p>Full CAD source release and a wider contribution surface come later, after the design is more mature and the public evidence base is stronger.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Media Section -->
-        <section id="media" class="section">
-            <div class="container">
-                <h2>Documentation & Updates</h2>
-                <p>Phase 0 lower-body material was released on Oct 31, 2025. Joint Design Logs #001 (ankle) and #002 (knee) are live. Current public evidence covers individual ankle and knee validation and the hip on the bench: a gait-like trajectory tracked at natural walking speed on its two tendon-driven axes (Aug 27, 2026). The 3-DOF hip results come with Joint Design Log #003.</p>
-                <p><strong>Latest:</strong> Hip on the bench — <a href="https://x.com/AliaHumanoid/status/2092992852150108425" target="_blank" rel="noopener noreferrer">first run at natural walking speed</a> (Aug 27, 2026). Previously: technical note — <a href="notes/deterministic-boot-offset-reconstruction.html">Deterministic boot-time offset reconstruction for tendon-driven joints</a> (Jul 18, 2026), published as prior art; first natural walking gait achieved in physics simulation via motion-tracking reinforcement learning (Jun 2026 — simulation results, labeled as such; hardware walking is gated by remaining hardware).</p>
-                <div class="latest-update-card">
-                    <div class="latest-update-grid">
-                        <a href="https://youtu.be/4jU5Na2z-s8" target="_blank" rel="noopener noreferrer">
-                            <img src="assets/knee-human-scale-overlay-annotated.png" alt="Knee design overlay for Joint Design Log #002" loading="lazy" />
-                        </a>
-                        <a href="https://youtu.be/4jU5Na2z-s8" target="_blank" rel="noopener noreferrer">
-                            <video autoplay loop muted playsinline preload="metadata" aria-label="Knee motion demo for Joint Design Log #002">
-                                <source src="assets/knee-motion-demo.mp4" type="video/mp4">
-                            </video>
-                        </a>
-                    </div>
-                    <p class="media-caption">Joint Design Log #002 — Knee joint (published Jan 26, 2026)</p>
-                </div>
-                <ul class="media-list">
-                    <li><strong>Technical Notes:</strong> <a href="notes/">Method writeups</a> — Engineering methods published as prior art; latest: boot-time offset reconstruction (Jul 2026)</li>
-                    <li><strong>Joint Design Logs:</strong> <a href="https://youtu.be/4jU5Na2z-s8" target="_blank" rel="noopener noreferrer">#002 Knee</a> · <a href="https://youtu.be/1Z9GlTnYEFs" target="_blank" rel="noopener noreferrer">#001 Ankle</a></li>
-                    <li><strong>GitHub Repository:</strong> <a href="https://github.com/aliahumanoid/alia-humanoid-core" target="_blank" rel="noopener noreferrer">Repository, docs, and issues</a> — Best place to review current technical state</li>
-                    <li><strong>Public Updates:</strong> <a href="https://github.com/aliahumanoid/alia-humanoid-core/blob/main/PUBLIC_UPDATES.md" target="_blank" rel="noopener noreferrer">Milestone log</a> — Historical release notes with current roadmap notes</li>
-                    <li><strong>Report Findings:</strong> <a href="https://github.com/aliahumanoid/alia-humanoid-core/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> — Bug reports, documentation gaps, and replication feedback</li>
-                    <li><strong>X (Twitter):</strong> <a href="https://x.com/aliahumanoid" target="_blank" rel="noopener noreferrer">@AliaHumanoid</a> — Updates, prototype photos, test videos</li>
-                    <li><strong>YouTube:</strong> <a href="https://www.youtube.com/@aliahumanoid" target="_blank" rel="noopener noreferrer">@aliahumanoid</a> — Technical breakdowns and motion demos</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="section section-dark">
-            <div class="container">
-                <h2>Contact</h2>
-                <div class="contact-content">
-                    <div class="contact-info">
-                        <a href="mailto:info@aliahumanoid.com" class="contact-email">info@aliahumanoid.com</a>
-                    </div>
-                    <div class="contact-links">
-                        <h3>Follow Our Progress</h3>
-                        <div class="social-contact">
-                            <a href="https://www.youtube.com/@aliahumanoid" target="_blank">YouTube Channel</a>
-                            <a href="https://x.com/aliahumanoid" target="_blank">X (Twitter)</a>
-                            <a href="https://github.com/aliahumanoid/alia-humanoid-core/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-container">
-            <div class="follow-section">
-                <h3>Follow Us</h3>
-                <div class="social-links">
-                    <a href="https://x.com/aliahumanoid" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
-                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                        </svg>
-                    </a>
-                    <a href="https://www.youtube.com/@aliahumanoid" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
-                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-            
-            <div class="footer-right">
-                <span>&copy; 2026 ALIA</span>
-                <span class="footer-legal">ALIA HUMANOID&reg; is a registered EU trade mark.</span>
-                <a href="https://github.com/aliahumanoid/alia-humanoid-core" target="_blank" rel="noopener noreferrer">REPOSITORY</a>
-            </div>
+    <div class="sim-panel">
+      <figure class="fig sim-fig">
+        <div class="dim" aria-hidden="true">FIG. 2</div>
+        <div class="frame frame-sim">
+          <img src="{{ media }}sim_poster-800.webp" width="800" height="1000" alt="Simulation frame: the 12-DOF legs walking on a grid floor." loading="lazy" decoding="async">
+          <span class="badge badge-simulation fig-label">SIMULATION</span>
         </div>
-    </footer>
+        <figcaption>{% include caption-rail.html kind="simulation" text="12-DOF legs, walking gait · motion-tracking policy, mjlab · Jun 2026" %}</figcaption>
+      </figure>
+      <div class="sim-list">
+        <h3 class="label">In simulation only</h3>
+        <p class="sim-credit">Simulation, not hardware. Built on the open-source mjlab framework, with BeyondMimic-style motion tracking.</p>
+        <div class="card-list">
+          {%- assign sim = site.posts | where: "shown", "simulation" | sort: "card_order" %}
+          {%- for post in sim %}
+          {% include card.html entry=post disclose="closed" image="no" %}
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
 
-    <script>
-        // Fade-in animation on load
-        document.addEventListener('DOMContentLoaded', function() {
-            document.body.classList.add('fade-in');
-        });
+    <div class="not-yet">
+      <span class="sym" aria-hidden="true">○</span>
+      <p><strong>Not shown yet:</strong> the three hip axes validated together; hip, knee and ankle on one host; walking on hardware; transfer from simulation to hardware, which first needs a foot sole, power boards at scale and batteries; a high-current stress test of the power board.</p>
+    </div>
+  </div>
+</section>
 
-        // Mobile menu toggle
-        const menuToggle = document.querySelector('.menu-toggle');
-        const navLinks = document.querySelector('.nav-links');
+<div class="home-sec">
+  <div class="wrap pair">
 
-        menuToggle.addEventListener('click', function(e) {
-            e.stopPropagation(); // Prevent immediate menu close
-            menuToggle.classList.toggle('active');
-            navLinks.classList.toggle('active');
-            menuToggle.setAttribute('aria-expanded', navLinks.classList.contains('active'));
-        });
+    <section id="updates" class="pair-updates" aria-labelledby="updates-h">
+      <div class="sec-head">
+        <span class="sheet-no" aria-hidden="true">03</span>
+        <h2 id="updates-h">Latest updates</h2>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </div>
+      <p class="sec-intro">Dated entries, newest first. Each states what we tested, the conditions, what we measured and what did not work.</p>
+      <ol class="row-list">
+        {%- for post in site.posts limit:3 %}
+        {% include update-row.html entry=post compact="yes" %}
+        {%- endfor %}
+      </ol>
+      <p class="meta-line links"><a href="{{ '/updates/' | relative_url }}">All updates →</a><a href="{{ '/feed.xml' | relative_url }}">Feed</a></p>
+    </section>
 
-        // Close the expanded photo view with Escape (keyboard accessibility)
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') closeExpanded();
-        });
+    <section id="media" class="pair-media" aria-labelledby="jdl-h">
+      <div class="sec-head">
+        <span class="sheet-no" aria-hidden="true">04</span>
+        <h2 id="jdl-h">Joint Design Logs</h2>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </div>
+      <p class="sec-intro">Plays from YouTube (youtube-nocookie.com) when you press play; nothing loads from YouTube before that.</p>
+      <div class="jdl-grid">
+        <div class="jdl">
+          <figure class="fig">
+            <div class="dim" aria-hidden="true">FIG. 3</div>
+            {% include yt-facade.html id="1Z9GlTnYEFs" title="Joint Design Log #001: the ankle" label="Joint Design Log #001" thumb="ankle_still" note="no" watch="no" %}
+            <figcaption>{% include caption-rail.html kind="hardware" text="Ankle (right), 2 DOF, antagonistic tendons · Prototype photo · Oct 2025" %}</figcaption>
+          </figure>
+          <h3>Joint Design Log #001: the ankle · <time datetime="2025-11-13">13 Nov 2025</time></h3>
+          <a class="mono-link" href="https://www.youtube.com/watch?v=1Z9GlTnYEFs">Watch on YouTube ↗</a>
+        </div>
+        <div class="jdl">
+          <figure class="fig">
+            <div class="dim" aria-hidden="true">FIG. 4</div>
+            {% include yt-facade.html id="4jU5Na2z-s8" title="Joint Design Log #002: the knee" label="Joint Design Log #002" thumb="knee_jl2_45" note="no" watch="no" %}
+            <figcaption>{% include caption-rail.html kind="hardware" text="Knee (right), 1 DOF, one antagonistic tendon pair · Bench, hanging free · from Joint Design Log #002 · Jan 2026" %}</figcaption>
+          </figure>
+          <h3>Joint Design Log #002: the knee · <time datetime="2026-01-26">26 Jan 2026</time></h3>
+          <a class="mono-link" href="https://www.youtube.com/watch?v=4jU5Na2z-s8">Watch on YouTube ↗</a>
+        </div>
+      </div>
+    </section>
 
-        // Close menu when a link is clicked
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', function() {
-                menuToggle.classList.remove('active');
-                navLinks.classList.remove('active');
-            });
-        });
+  </div>
+</div>
 
-        // Close menu when clicking outside
-        document.addEventListener('click', function(e) {
-            // If the menu is open and click is outside
-            if (navLinks.classList.contains('active') && 
-                !navLinks.contains(e.target) && 
-                !menuToggle.contains(e.target)) {
-                menuToggle.classList.remove('active');
-                navLinks.classList.remove('active');
-            }
-        });
+<section id="about" class="home-sec" aria-labelledby="project-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sheet-no" aria-hidden="true">05</span>
+      <h2 id="project-h">The project</h2>
+      <span class="sec-rule" aria-hidden="true"></span>
+    </div>
+    <div class="project-grid">
+      <figure class="fig project-fig">
+        <div class="dim" aria-hidden="true">FIG. 5</div>
+        <div class="frame">
+          <img src="{{ media }}scale_render-800.webp" srcset="{{ media }}scale_render-800.webp 800w, {{ media }}scale_render-1600.webp 1600w" sizes="(min-width: 80rem) 700px, (min-width: 56rem) 55vw, 100vw" width="1600" height="856" alt="CAD render, side view: the lower leg drawn inside a human outline." loading="lazy" decoding="async">
+        </div>
+        <figcaption>{% include caption-rail.html kind="cad" text='Lower leg inside a human outline · design, not hardware <span class="tv">[TO VERIFY outline provenance]</span>' %}</figcaption>
+      </figure>
+      <div class="project-blocks">
+        <div class="block">
+          <h3>What Alia is</h3>
+          <p>A research project. We are building humanoid mechanics inside real human proportions, starting with the lower body. It is not a commercial product.</p>
+        </div>
+        <div class="block">
+          <h3>Why human proportions</h3>
+          <p>We fix the space first: the envelope of a human leg. Motor placement, how force is routed through the structure and the thermal budget of each joint follow from that constraint. We do not scale the robot up to make room.</p>
+        </div>
+        <div class="block" id="approach">
+          <h3>How the joints are driven</h3>
+          <p>The ankle, the knee and two of the three hip axes are driven by antagonistic motor pairs that pull tendons; the hip's axial roll is driven directly by one motor. The structure is 3D-printed PA12 nylon with pin-and-bushing joints and UHMWPE tendons. A host computer streams impedance targets at 50 Hz over CAN to one controller per joint.</p>
+        </div>
+        <p class="meta-line"><a href="{{ '/project/' | relative_url }}">About the project →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // Prevent menu clicks from closing it
-        navLinks.addEventListener('click', function(e) {
-            e.stopPropagation();
-        });
-
-        // Hero grid image expansion
-        const photoGrid = document.querySelector('.hero-photos-grid');
-        const photoItems = document.querySelectorAll('.hero-photo-item');
-
-        photoItems.forEach(item => {
-            item.addEventListener('click', function() {
-                const photoId = this.getAttribute('data-photo');
-                
-                // Hide grid
-                photoGrid.classList.add('hidden');
-                
-                // Show expanded image
-                const expandedView = document.getElementById('expanded-' + photoId);
-                expandedView.classList.add('active');
-            });
-        });
-
-        function closeExpanded() {
-            // Hide all expanded images
-            document.querySelectorAll('.hero-photo-expanded').forEach(el => {
-                el.classList.remove('active');
-            });
-            
-            // Show grid again
-            photoGrid.classList.remove('hidden');
-        }
-        
-        // Expose the function globally for onclick
-        window.closeExpanded = closeExpanded;
-    </script>
-</body>
-</html> 
+<section id="contact" class="home-sec home-sec-last" aria-labelledby="follow-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sheet-no" aria-hidden="true">06</span>
+      <h2 id="follow-h">Follow and report</h2>
+      <span class="sec-rule" aria-hidden="true"></span>
+    </div>
+    <div class="follow-grid">
+      <div class="follow">
+        <h3 class="label">Follow updates</h3>
+        <ul class="pills">
+          <li><a href="{{ '/feed.xml' | relative_url }}">Feed</a></li>
+          <li><a href="https://www.youtube.com/@aliahumanoid">YouTube ↗</a></li>
+          <li><a href="https://x.com/AliaHumanoid">X ↗</a></li>
+        </ul>
+      </div>
+      <div class="report">
+        <h3 class="label">Report</h3>
+        <dl class="report-list">
+          <div><dt>Findings in our numbers, docs or code</dt><dd>Open a <a href="https://github.com/aliahumanoid/alia-humanoid-core/issues">GitHub issue</a> with your evidence.</dd></div>
+          <div><dt>Replication feedback</dt><dd>Tell us what you measured and under which conditions.</dd></div>
+          <div><dt>Safety-relevant or exploitable issues</dt><dd><a href="https://github.com/aliahumanoid/alia-humanoid-core/security">GitHub private vulnerability reporting</a>, not a public issue.</dd></div>
+          <div><dt>Everything else</dt><dd><a href="mailto:info@aliahumanoid.com">info@aliahumanoid.com</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+</div>

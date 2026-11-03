@@ -1,0 +1,9 @@
+{%- comment -%}
+Responsive image from a media slot (_data/media.yml).
+Params: slot (required) · alt (optional, defaults to the slot's alt) · decorative="yes" for alt="" ·
+sizes (optional) · eager="yes" for the image above the fold (no lazy loading).
+{%- endcomment -%}
+{%- assign m = site.data.media[include.slot] -%}
+{%- assign base = '/assets/media/' | append: include.slot | relative_url -%}
+{%- if include.decorative == "yes" -%}{%- assign a = "" -%}{%- else -%}{%- assign a = include.alt | default: m.alt -%}{%- endif -%}
+<img src="{{ base }}-800.webp"{% if m.w >= 1600 %} srcset="{{ base }}-800.webp 800w, {{ base }}-1600.webp 1600w" sizes="{{ include.sizes | default: '(min-width: 64rem) 50vw, 100vw' }}"{% endif %} width="{{ m.w }}" height="{{ m.h }}" alt="{{ a | escape }}"{% if include.eager == "yes" %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">

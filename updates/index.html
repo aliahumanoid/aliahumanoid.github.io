@@ -1,0 +1,32 @@
+---
+layout: default
+title: Updates
+description: "Dated entries, newest first. Each states what we tested, the conditions, what we measured and what did not work."
+section: updates
+sheet: Updates
+permalink: /updates/
+---
+<section class="band updates-head">
+  <div class="wrap">
+    <h1>Updates</h1>
+    <p class="lede">Dated entries, newest first. Each states what we tested, the conditions, what we measured and what did not work. Entries follow the evidence, not a schedule. Follow by <a href="{{ '/feed.xml' | relative_url }}">feed</a>.</p>
+  </div>
+</section>
+{%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+{%- for y in years %}
+{%- capture y_no %}0{{ forloop.index }}{% endcapture %}
+<section class="page-body update-year" id="y{{ y.name }}" aria-labelledby="y{{ y.name }}-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sheet-no" aria-hidden="true">{{ y_no | slice: -2, 2 }}</span>
+      <h2 id="y{{ y.name }}-h">{{ y.name }}</h2>
+      <span class="sec-rule" aria-hidden="true"></span>
+    </div>
+    <ol class="update-list">
+      {%- for post in y.items %}
+      {% include update-row.html entry=post %}
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+{%- endfor %}

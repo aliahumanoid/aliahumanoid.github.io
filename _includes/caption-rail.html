@@ -1,0 +1,12 @@
+{%- comment -%}
+Caption rail: kind badge · text. Inline, so it sits inside a <figcaption> or a <p>.
+Params: kind = hardware | simulation | cad | method · text (may carry <span class="tv"> markers, printed unescaped).
+{%- endcomment -%}
+{%- case include.kind -%}
+{%- when "hardware" -%}{%- assign bc = "badge badge-hardware" -%}{%- assign bl = "Hardware" -%}
+{%- when "simulation" -%}{%- assign bc = "badge badge-simulation" -%}{%- assign bl = "Simulation" -%}
+{%- when "cad" -%}{%- assign bc = "badge" -%}{%- assign bl = "CAD render" -%}
+{%- when "method" -%}{%- assign bc = "badge" -%}{%- assign bl = "Method" -%}
+{%- else -%}{%- assign bc = "" -%}{%- assign bl = "" -%}
+{%- endcase -%}
+<span class="rail">{% if bl != "" %}<span class="{{ bc }}">{{ bl }}</span> · {% endif %}{{ include.text }}</span>

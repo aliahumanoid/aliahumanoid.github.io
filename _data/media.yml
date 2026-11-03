@@ -1,0 +1,39 @@
+# Image slots. Files: /assets/media/<slot>-800.webp, plus <slot>-1600.webp only when the master is
+# at least 1600 px wide (media-img.html adds the srcset then); a clip adds /assets/media/<slot>.mp4. w and h = the master's size, used for width/height.
+# kind = caption-rail kind; alt and rail = the approved copy. Pages may pass their own alt.
+hip_poster_169:
+  w: 1080
+  h: 608
+  kind: hardware
+  alt: "The right hip prototype on the bench: close-up of the tendon pulley and the thigh mount."
+  rail: 'Right hip, two tendon-driven axes · Bench, free swing, no external load · <span class="tv">[speed TO VERIFY]</span> · Aug 2026'
+hip_poster_45:
+  w: 888
+  h: 1110
+  kind: hardware
+  alt: "The right hip prototype on the bench: tendon pulley and thigh mount, still frame from the August 2026 clip."
+  rail: 'Right hip, two tendon-driven axes · Bench, free swing, no external load · <span class="tv">[speed TO VERIFY]</span> · Aug 2026'
+knee_jl2_45:
+  w: 800
+  h: 1000
+  kind: hardware
+  alt: "Frame from Joint Design Log #002: the right knee prototype on the bench, flexed, hanging free."
+  rail: "Knee (right), 1 DOF, one antagonistic tendon pair · Bench, hanging free · from Joint Design Log #002 · Jan 2026"
+ankle_still:
+  w: 800
+  h: 1000
+  kind: hardware
+  alt: "Ankle prototype photographed on a cutting mat: the two-axis joint with its antagonistic tendons."
+  rail: "Ankle (right), 2 DOF, antagonistic tendons · Prototype photo · Oct 2025"
+sim_poster:
+  w: 800
+  h: 1000
+  kind: simulation
+  alt: "Simulation frame: the 12-DOF legs walking on a grid floor."
+  rail: "12-DOF legs, walking gait · motion-tracking policy, mjlab · Jun 2026"
+scale_render:
+  w: 1600
+  h: 856
+  kind: cad
+  alt: "CAD render, side view: the lower leg drawn inside a human outline."
+  rail: 'Lower leg inside a human outline · design, not hardware <span class="tv">[TO VERIFY outline provenance]</span>'

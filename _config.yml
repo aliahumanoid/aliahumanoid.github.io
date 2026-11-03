@@ -1,0 +1,45 @@
+# Built by GitHub Pages (Jekyll). Plugins: only from the Pages whitelist.
+# Frozen, never processed: notes/deterministic-boot-offset-reconstruction.html,
+# style.css and assets/logo.png have no front matter, so Jekyll copies them byte for byte.
+
+title: "Alia — Humanoid Design"
+description: "A research project. We are building humanoid mechanics inside real human proportions, starting with the lower body. It is not a commercial product."
+url: "https://aliahumanoid.com"
+baseurl: ""
+lang: en
+locale: en_GB
+timezone: Europe/Rome
+
+twitter:
+  username: AliaHumanoid
+  card: summary_large_image
+logo: /assets/logo.png
+# Old OG image URL, kept as the default card until a real-image crop replaces it
+image:
+  path: /assets/human-scale-overlay-lateral.png
+  alt: "CAD render, side view: the lower leg drawn inside a human outline."
+
+markdown: kramdown
+permalink: /updates/:year/:month/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: entry
+
+exclude:
+  - README.md
+  - .vscode
+  - Gemfile
+  - Gemfile.lock
+  - vendor

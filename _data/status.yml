@@ -1,0 +1,101 @@
+# Living claims: the status table, the state definitions and the phase line render from here only.
+# A status change is 1-3 lines in this file. Wording is the approved page copy, verbatim.
+
+# Date of the last status check (ISO). Placeholder until the first check; written with HTML entities
+# so it renders as <YYYY-MM-DD>. Output it unescaped, inside <span class="tv">, while it is a placeholder.
+updated: "&lt;YYYY-MM-DD&gt;"
+
+phase: "Phase 0: public lower-body validation."
+phase_line: "We validate one joint at a time on the bench before we put them together."
+
+# Post filename without extension (_posts/<hero_entry>.md).
+hero_entry: "2026-08-27-hip-bench-natural-speed"
+
+# State definitions. The symbol is shape, never colour alone; it is aria-hidden next to the text.
+states:
+  - key: validated
+    symbol: "✓"
+    label: "Validated on the bench"
+    definition: "passed the bench tests in the linked entry, under the conditions stated there; single joints as single-controller baselines."
+  - key: bench
+    symbol: "◐"
+    label: "On the bench"
+    definition: "the hardware runs; tests are in progress."
+  - key: simulation
+    symbol: "⬚"
+    label: "Simulation only"
+    definition: "shown in a physics simulation of our model, not on hardware."
+  - key: not-shown
+    symbol: "○"
+    label: "Not shown yet"
+    definition: "no public evidence so far."
+
+# Parts table. state = a key above; state_label is printed in bold.
+# detail follows the label: after ", " when the label has no full stop, after " " when it ends with ".".
+# dof and drive empty = an aria-hidden dash. entry = post filename without extension (optional).
+parts:
+  - name: "Ankle (right)"
+    dof: "2"
+    drive: "Two antagonistic tendon pairs, 4 motors"
+    state: validated
+    state_label: "Validated on the bench"
+    detail: "single-controller baseline · Joint Design Log #001, Nov 2025"
+    entry: ""
+  - name: "Knee (right)"
+    dof: "1"
+    drive: "One antagonistic tendon pair, 2 motors"
+    state: validated
+    state_label: "Validated on the bench"
+    detail: "single-controller baseline · Joint Design Log #002, Jan 2026"
+    entry: ""
+  - name: "Knee and ankle together"
+    dof: "3"
+    drive: "Coordinated from one onboard computer"
+    state: validated
+    state_label: "Validated on the bench"
+    detail: ""
+    entry: ""
+  - name: "Hip (right)"
+    dof: "3"
+    drive: "Two tendon pairs (4 motors) and one direct-drive roll motor"
+    state: bench
+    state_label: "On the bench."
+    detail: "Tendon axes validated; roll validated on a separate bench; our first runs of all three axes on one controller (Sep 2026)"
+    entry: ""
+  - name: "Full right leg"
+    dof: "6 (2 + 1 + 3)"
+    drive: "The joints above, mounted together"
+    state: not-shown
+    state_label: "Not shown yet"
+    detail: ""
+    entry: ""
+  - name: "Walking"
+    dof: ""
+    drive: ""
+    state: simulation
+    state_label: "Simulation only."
+    detail: "Not on hardware yet"
+    entry: ""
+
+# Printed after <strong>Next, in order, no dates:</strong>
+next_in_order: "results of the three hip axes together, with the next Joint Design Log; then the hip mounted into the full right leg."
+
+# Short licence line under the status table (the footer uses licences.yml footer_line).
+licence_line: "Software: GPLv3 · Hardware files: CC BY-NC-ND 4.0, opening in validation-gated steps"
+
+# Hero proof line on the home page (state key + text).
+proof_line:
+  - state: validated
+    text: "Ankle and knee validated on the bench"
+  - state: bench
+    text: "Hip on the bench"
+  - state: simulation
+    text: "Walking: simulation only"
+
+# Not shown yet. Status lists the items; home joins them with a space after «Not shown yet:».
+not_shown:
+  - "the three hip axes validated together;"
+  - "hip, knee and ankle on one host;"
+  - "walking on hardware;"
+  - "transfer from simulation to hardware, which first needs a foot sole, power boards at scale and batteries;"
+  - "a high-current stress test of the power board."

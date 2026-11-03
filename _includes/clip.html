@@ -1,0 +1,38 @@
+{%- comment -%}
+Clip figure: the poster image, or a <video data-loop controls> (no autoplay) when
+/assets/media/<slot>.mp4 exists; caption rail below, then «What you see».
+Call: {% include clip.html slot="..." describe="..." %}
+Optional params: alt (poster alt; defaults to the slot's alt) · kind / rail (caption-rail kind and text;
+default from _data/media.yml) · fig = figure number for the «FIG. n» line · link + link_text
+(a link after the rail, e.g. link="#measured", default text «Numbers →») · eager="yes" above the fold.
+describe may start with «What you see:»; otherwise the include adds it.
+{%- endcomment -%}
+{%- assign m = site.data.media[include.slot] -%}
+{%- assign mp4_path = '/assets/media/' | append: include.slot | append: '.mp4' -%}
+{%- assign mp4 = site.static_files | where: "path", mp4_path | first -%}
+{%- assign kind = include.kind | default: m.kind -%}
+{%- assign rail = include.rail | default: m.rail -%}
+{%- assign d0 = include.describe | slice: 0, 13 -%}
+<figure class="fig clip">
+{%- if include.fig %}
+<div class="fig-no" aria-hidden="true">FIG. {{ include.fig }}</div>
+{%- endif %}
+<div class="fig-frame">
+{%- if mp4 %}
+<video data-loop controls muted playsinline preload="none" width="{{ m.w }}" height="{{ m.h }}" poster="{{ '/assets/media/' | append: include.slot | append: '-800.webp' | relative_url }}">
+<source src="{{ mp4_path | relative_url }}" type="video/mp4">
+</video>
+{%- else %}
+{% include media-img.html slot=include.slot alt=include.alt eager=include.eager sizes="(min-width: 64rem) 60rem, 100vw" %}
+{%- endif %}
+</div>
+<figcaption>
+{% include caption-rail.html kind=kind text=rail %}
+{%- if include.link %}
+<a class="rail-link" href="{{ include.link }}">{{ include.link_text | default: "Numbers →" }}</a>
+{%- endif %}
+{%- if include.describe %}
+<span class="rail-describe">{% unless d0 == "What you see:" %}What you see: {% endunless %}{{ include.describe }}</span>
+{%- endif %}
+</figcaption>
+</figure>

@@ -1,0 +1,44 @@
+{%- comment -%}
+«Shown» card from an entry's front matter: badge by evidence · date, title, summary, image if any.
+Call: {% include card.html entry=post %}. Wrap it in an <li> when it sits in a list.
+Optional params: level = heading level (default 4, the card sits under an h3 such as «On hardware») ·
+disclose = "open" | "closed" → a native <details>, the title inside the summary, the link in the body ·
+image = "no" to leave out the entry image.
+Optional front matter (card copy differs from the entry copy): card.title, card.summary,
+card.show_date: false (the summary already names the date), card.date_precision (e.g. month).
+Front matter entry_page: true = the entry has a full page («Read the entry →»); otherwise «All updates →».
+{%- endcomment -%}
+{%- assign e = include.entry -%}
+{%- assign lvl = include.level | default: 4 -%}
+{%- assign t = e.card.title | default: e.title -%}
+{%- assign tl = t | slice: -1, 1 -%}
+{%- assign s = e.card.summary | default: e.summary -%}
+{%- assign note_url = nil -%}
+{%- if e.kind == "note" and e.links -%}{%- assign note_url = e.links.first.url -%}{%- unless note_url contains "://" -%}{%- assign note_url = note_url | relative_url -%}{%- endunless -%}{%- endif -%}
+<article class="card{% if include.disclose %} card-disclose{% endif %}">
+{%- if include.disclose %}
+<details{% if include.disclose == "open" %} open{% endif %}>
+<summary>
+{%- endif %}
+<span class="card-meta">{% include entry-badge.html entry=e %}{% unless e.card.show_date == false %} · {% include entry-date.html entry=e precision=e.card.date_precision %}{% endunless %}</span>
+<h{{ lvl }} class="card-title">{% if include.disclose %}{{ t }}{% unless tl == "." %}.{% endunless %}{% else %}<a href="{{ e.url | relative_url }}">{{ t }}{% unless tl == "." %}.{% endunless %}</a>{% endif %}</h{{ lvl }}>
+{%- if include.disclose %}
+</summary>
+<div class="card-body">
+{%- endif %}
+{%- if e.image.slot and include.image != "no" %}
+<div class="card-img">{% include media-img.html slot=e.image.slot alt=e.image.alt sizes="(min-width: 64rem) 30rem, 100vw" %}</div>
+{%- endif %}
+<p class="card-text">{{ s }}</p>
+{%- if note_url %}
+<a class="card-link" href="{{ note_url }}">Read the note →</a>
+{%- elsif include.disclose and e.entry_page %}
+<a class="card-link" href="{{ e.url | relative_url }}">Read the entry →</a>
+{%- elsif include.disclose %}
+<a class="card-link" href="{{ '/updates/' | relative_url }}">All updates →</a>
+{%- endif %}
+{%- if include.disclose %}
+</div>
+</details>
+{%- endif %}
+</article>

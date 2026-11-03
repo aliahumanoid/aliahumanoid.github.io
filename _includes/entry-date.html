@@ -1,0 +1,8 @@
+{%- comment -%}Entry date by date_precision: day (default) «27 Aug 2026», month «Aug 2026», year «2026». Optional precision= overrides the entry's.{%- endcomment -%}
+{%- assign e = include.entry -%}
+{%- assign prec = include.precision | default: e.date_precision -%}
+{%- case prec -%}
+{%- when "month" -%}<time datetime="{{ e.date | date: '%Y-%m' }}">{{ e.date | date: '%b %Y' }}</time>
+{%- when "year" -%}<time datetime="{{ e.date | date: '%Y' }}">{{ e.date | date: '%Y' }}</time>
+{%- else -%}<time datetime="{{ e.date | date: '%Y-%m-%d' }}">{{ e.date | date: '%-d %b %Y' }}</time>
+{%- endcase -%}

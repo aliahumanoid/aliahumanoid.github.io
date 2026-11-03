@@ -1,0 +1,115 @@
+---
+layout: default
+---
+{%- comment -%}
+Update entry, fixed order: title, date, kind, evidence, joint, «Video at 1x speed unless noted»
+(only with a clip), correction box (if any), summary, media with caption rail and «What you see»,
+then the body (What we tested · Conditions · What we measured · What did not work, limits), Links, previous/next.
+{%- endcomment -%}
+{%- case page.kind -%}
+  {%- when "bench" -%}{%- assign e_kind = "Bench result" -%}
+  {%- when "joint-log" -%}{%- assign e_kind = "Joint Design Log" -%}
+  {%- when "note" -%}{%- assign e_kind = "Technical note" -%}
+  {%- when "release" -%}{%- assign e_kind = "Release" -%}
+  {%- when "simulation" -%}{%- assign e_kind = "Simulation" -%}
+  {%- else -%}{%- assign e_kind = page.kind -%}
+{%- endcase -%}
+<article class="entry" aria-labelledby="entry-h">
+  <header class="band entry-head">
+    <div class="wrap">
+      <a class="entry-back mono" href="{{ '/updates/' | relative_url }}">← All updates</a>
+      <h1 id="entry-h">{{ page.title }}</h1>
+      <dl class="entry-facts">
+        <div><dt>Date</dt><dd>{% include entry-date.html entry=page %}</dd></div>
+        <div><dt>Kind</dt><dd>{{ e_kind }}</dd></div>
+        <div><dt>Evidence</dt><dd>{% include entry-badge.html entry=page %}</dd></div>
+        {%- if page.joints and page.joints.size > 0 %}
+        <div><dt>Joint</dt><dd>{{ page.joints | join: ", " }}</dd></div>
+        {%- endif %}
+      </dl>
+      {%- if page.clip or page.backfilled %}
+      <div class="entry-notes mono">
+        {%- if page.clip %}
+        <p>Video at 1x speed unless noted.</p>
+        {%- endif %}
+        {%- if page.backfilled %}
+        <p>Backfilled: written in {% if page.backfilled == true %}<span class="tv">[Month YYYY]</span>{% else %}{{ page.backfilled }}{% endif %} from the public record of that date.</p>
+        {%- endif %}
+      </div>
+      {%- endif %}
+    </div>
+  </header>
+
+  {%- if page.corrections and page.corrections.size > 0 %}
+  <section class="entry-sec" aria-labelledby="correction-h">
+    <div class="wrap">
+      <aside class="correction">
+        <h2 id="correction-h">Correction</h2>
+        <ul>
+          {%- for c in page.corrections %}
+          <li><time datetime="{{ c.date | date: '%Y-%m-%d' }}">{{ c.date | date: "%-d %b %Y" }}</time>: {{ c.text }}</li>
+          {%- endfor %}
+        </ul>
+      </aside>
+    </div>
+  </section>
+  {%- endif %}
+
+  <section class="entry-sec" id="summary" aria-labelledby="summary-h">
+    <div class="wrap entry-summary">
+      <h2 id="summary-h" class="entry-label">Summary</h2>
+      <p class="lede">{{ page.summary }}</p>
+      {%- if page.evidence == "simulation" %}
+      <p class="sim-credit">Simulation, not hardware. Built on the open-source mjlab framework, with BeyondMimic-style motion tracking.</p>
+      {%- endif %}
+      {%- if page.clip %}
+      {%- if page.numbers %}{% assign e_link = "#measured" %}{% else %}{% assign e_link = nil %}{% endif %}
+      <div class="entry-media">
+        {% include clip.html slot=page.clip.slot describe=page.clip.describe fig="1" link=e_link %}
+      </div>
+      {%- elsif page.youtube %}
+      <div class="entry-media">
+        {% include yt-facade.html id=page.youtube title=page.title thumb=page.image.slot %}
+      </div>
+      {%- elsif page.image %}
+      {%- assign mslot = site.data.media[page.image.slot] %}
+      <figure class="fig entry-media entry-figure">
+        <div class="fig-frame">
+          {% include media-img.html slot=page.image.slot alt=page.image.alt sizes="(min-width: 40rem) 30rem, 100vw" %}
+        </div>
+        <figcaption>{% include caption-rail.html kind=mslot.kind text=mslot.rail %}</figcaption>
+      </figure>
+      {%- endif %}
+    </div>
+  </section>
+
+  <div class="entry-body">
+    <div class="wrap">
+{{ content }}
+      <h2 id="links">Links</h2>
+      {%- if page.links and page.links.size > 0 %}
+      <ul class="entry-links">
+        {%- for l in page.links %}
+        {%- assign first = l.url | slice: 0 %}
+        <li><a href="{% if first == '/' %}{{ l.url | relative_url }}{% else %}{{ l.url }}{% endif %}">{{ l.text }}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- else %}
+      <p><span class="tv">[TO WRITE from a public source]</span></p>
+      {%- endif %}
+    </div>
+  </div>
+
+  {%- if page.previous or page.next %}
+  <nav class="entry-pager" aria-label="Entries">
+    <div class="wrap">
+      {%- if page.previous %}
+      <a href="{{ page.previous.url | relative_url }}">← Previous: {{ page.previous.title }}</a>
+      {%- endif %}
+      {%- if page.next %}
+      <a href="{{ page.next.url | relative_url }}">Next: {{ page.next.title }} →</a>
+      {%- endif %}
+    </div>
+  </nav>
+  {%- endif %}
+</article>

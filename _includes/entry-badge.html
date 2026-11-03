@@ -1,0 +1,8 @@
+{%- comment -%}Kind badge by evidence: shape and text, never colour alone. Text is uppercased by CSS.{%- endcomment -%}
+{%- assign e = include.entry -%}
+{%- if e.evidence == "hardware" -%}<span class="badge badge-hardware">Hardware</span>
+{%- elsif e.evidence == "simulation" -%}<span class="badge badge-simulation">Simulation</span>
+{%- elsif e.kind == "note" -%}<span class="badge">Method</span>
+{%- elsif e.kind == "release" -%}<span class="badge">Release</span>
+{%- else -%}<span class="badge">Document</span>
+{%- endif -%}

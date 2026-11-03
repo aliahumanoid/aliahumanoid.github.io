@@ -1,0 +1,25 @@
+{%- comment -%}
+Licence table from site.data.licences.rows. The caller carries id="licences" (/project/ puts it on the wrapper).
+Scrolls inside its frame on phones (table min-width 40rem). Cells may carry <span class="tv"> markers.
+{%- endcomment -%}
+<div class="table-frame" tabindex="0" role="region" aria-labelledby="licences-cap">
+<table class="data-table licence-table">
+<caption id="licences-cap">Licences</caption>
+<thead>
+<tr>
+<th scope="col">Layer</th>
+<th scope="col">Licence</th>
+<th scope="col">In practice</th>
+</tr>
+</thead>
+<tbody>
+{%- for r in site.data.licences.rows %}
+<tr>
+<th scope="row">{{ r.layer }}</th>
+<td>{{ r.licence }}</td>
+<td>{{ r.practice }}</td>
+</tr>
+{%- endfor %}
+</tbody>
+</table>
+</div>

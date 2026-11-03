@@ -1,0 +1,12 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap" aria-label="Main">
+    <ul class="nav">
+      <li class="nav-logo"><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}><img src="{{ '/assets/img/logo-white.png' | relative_url }}" alt="Alia — Humanoid Design" width="368" height="128"></a></li>
+      {%- for item in site.data.nav %}
+      <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url or page.section == item.section %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+      {%- endfor %}
+      <li><a class="mono" href="https://github.com/aliahumanoid/alia-humanoid-core">GitHub ↗</a></li>
+    </ul>
+  </nav>
+</header>

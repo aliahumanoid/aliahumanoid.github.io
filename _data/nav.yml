@@ -1,0 +1,12 @@
+- title: Status
+  url: /status/
+  section: status
+- title: Updates
+  url: /updates/
+  section: updates
+- title: Technical notes
+  url: /notes/
+  section: notes
+- title: Project
+  url: /project/
+  section: project

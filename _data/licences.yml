@@ -1,0 +1,29 @@
+# Licence wording lives here only; pages and the footer render from it.
+# umbrella: one word for the whole project; empty until the wording is decided.
+umbrella: ""
+footer_line: "Software: GPLv3 · Protocol specifications: MIT · Hardware files: CC BY-NC-ND 4.0, opening in validation-gated steps"
+
+# Licence table on /project/#licences (rendered by _includes/licence-table.html).
+# Values may carry <span class="tv"> markers; they print unescaped.
+rows:
+  - layer: "Firmware and host software"
+    licence: "GNU GPLv3 from the July 2026 release; earlier snapshots were MIT and stay MIT"
+    practice: "Commercial use is allowed; modified versions must stay GPLv3"
+  - layer: "Protocol specifications"
+    licence: "MIT"
+    practice: "Other tools can implement the protocols without copyleft obligations"
+  - layer: "Hardware files (STL, docs, BOM)"
+    licence: "CC BY-NC-ND 4.0 today. Published path: CC BY-NC-SA 4.0 with STEP files, then CC BY-SA 4.0 with CAD sources. Each step validation-gated, no fixed date"
+    practice: "Print and study now; no commercial use or derivatives yet"
+  - layer: "Electronics board files"
+    licence: '<span class="tv">[DECISION: scope sentence, publication review §5 item 4]</span>'
+    practice: '<span class="tv">[after the decision]</span>'
+  - layer: "Technical notes"
+    licence: "Published as prior art"
+    practice: "The methods stay free for everyone to use"
+  - layer: "Videos, photos, site text"
+    licence: '<span class="tv">[DECISION: no licence stated today]</span>'
+    practice: "—"
+  - layer: "Name and logo"
+    licence: "Not covered by the licences above"
+    practice: "Trade-mark rules apply"

@@ -1,0 +1,39 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="title-block">
+      <div class="tb-cell tb-id">
+        <img src="{{ '/assets/img/logo-white.png' | relative_url }}" alt="" width="368" height="128">
+        <p><strong>Alia — Humanoid Design</strong> · Research project, not a commercial product.</p>
+      </div>
+      <div class="tb-cell tb-wide">
+        <p class="tb-label">Licences</p>
+        <p>{{ site.data.licences.footer_line }}</p>
+        <a class="tb-link" href="{{ '/project/#licences' | relative_url }}">Licences →</a>
+      </div>
+      <div class="tb-cell">
+        <p class="tb-label">Trade mark</p>
+        <p>ALIA HUMANOID® is a registered EU trade mark. The name and logo are not covered by the open licences.</p>
+      </div>
+      <div class="tb-cell">
+        <p class="tb-label">Privacy</p>
+        <p>No cookies, no analytics <span class="tv">[TO VERIFY]</span>. YouTube loads only when you press play.</p>
+      </div>
+      <div class="tb-cell tb-wide">
+        <p class="tb-label">Contact and links</p>
+        <p>© 2025–2026 Alia — Humanoid Design</p>
+        <ul class="tb-links">
+          <li><a href="mailto:info@aliahumanoid.com">info@aliahumanoid.com</a></li>
+          <li><a href="{{ '/feed.xml' | relative_url }}">Feed</a></li>
+          <li><a href="https://www.youtube.com/@aliahumanoid">YouTube</a></li>
+          <li><a href="https://x.com/AliaHumanoid">X</a></li>
+          <li><a href="https://github.com/aliahumanoid/alia-humanoid-core">GitHub</a></li>
+          <li><a href="https://github.com/aliahumanoid/alia-humanoid-core/issues">Report a finding</a></li>
+        </ul>
+      </div>
+      <div class="tb-cell tb-sheet">
+        <p class="tb-label">Page</p>
+        <p class="mono">{{ page.sheet | default: page.title }}</p>
+      </div>
+    </div>
+  </div>
+</footer>
