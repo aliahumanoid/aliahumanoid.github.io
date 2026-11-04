@@ -9,6 +9,15 @@ joints: ["Hip"]
 summary: "The two tendon axes and the roll run together. Our first runs; results with the next Joint Design Log."
 description: "The two tendon axes and the roll run together. Our first runs; results with the next Joint Design Log."
 shown: hardware
+links:
+  - text: "Repository README ↗"
+    url: "https://github.com/aliahumanoid/alia-humanoid-core"
+  - text: "Known safety limitations ↗"
+    url: "https://github.com/aliahumanoid/alia-humanoid-core/blob/main/SAFETY_LIMITATIONS.md"
+  - text: "Full status →"
+    url: "/status/"
+  - text: "All updates →"
+    url: "/updates/"
 corrections: []
 backfilled: true
 section: updates
@@ -19,14 +28,31 @@ card_order: 3
 
 The two tendon axes and the roll run together.
 
+The hip's roll motor is mounted. Its two tendon-driven axes, flexion/extension and abduction/adduction, and the direct-drive roll run on one joint controller: five motors. These are our first 3-DOF runs on the bench.
+
 ## Conditions {#conditions}
 
-<span class="tv">[TO WRITE from a public source]</span>
+Setup
+: Bench
+
+Axes
+: Flexion/extension and abduction/adduction, tendon-driven; axial roll, direct-drive
+
+Motors
+: Five, on one joint controller
+
+Runs
+: First runs
+{: .conditions}
 
 ## What we measured {#measured}
 
-<span class="tv">[TO WRITE from a public source]</span>
+- No numbers on this page yet. The results come with the next Joint Design Log.
+- 3-DOF tracking on the bench was still in progress in October 2026.
 
 ## What did not work, limits {#limits}
 
-<span class="tv">[TO WRITE from a public source]</span>
+- First runs only, not a validation of the three axes together.
+- One joint on a bench, before mounting in the right leg: not walking.
+- Found later, October 2026: the July 2026 firmware release has a sign error in the hip's outer position loop (the correction pushes away from the target), fixed in our development tree. Do not run the hip tendon axes in closed loop with that release. See [Known safety limitations](https://github.com/aliahumanoid/alia-humanoid-core/blob/main/SAFETY_LIMITATIONS.md) for the other known limits.
+{: .limits}

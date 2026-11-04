@@ -29,16 +29,70 @@ card:
 ---
 ## What we tested {#tested}
 
-<span class="tv">[TO WRITE from a public source]</span>
+Joint Design Log #001 documents the lower leg assembly, with a focus on the ankle joint. The ankle has two axes: plantar/dorsiflexion and inversion/eversion. Four motors in antagonistic pairs pull tendons, so that the motors fit inside the volume of a human-scale leg.
+
+The video covers why we use tendons, the volume limits of the ankle, the range of motion, the motor pairs, mechanical advantage and torque output, variable impedance control, and a concept for an outer anatomical shell. The README of that time shows the right ankle prototype in a 2-DOF motion test.
 
 ## Conditions {#conditions}
 
-<span class="tv">[TO WRITE from a public source]</span>
+Joint
+: Right ankle prototype, 2 DOF, on the lower leg assembly
+
+Axes
+: Plantar/dorsiflexion and inversion/eversion, controlled at the same time (for the combined-axis error, see the limits)
+
+Actuation
+: Four motors in two antagonistic pairs, pulling tendons
+
+Transmission
+: A planetary gearbox on each motor, then a tendon pulley stage <span class="tv">[TO VERIFY: as-built reduction ratio]</span>
+
+Sensing
+: Magnetic encoders measuring the joint angles, read through a separate encoder board at that time
+
+Control
+: Cascade PID, inner loop on motor position, outer loop on joint position; auto joint mapping with linear equations
+
+Host link
+: Host application with a web interface, over a serial link
+
+Structure
+: 3D-printed PA12 nylon, pin-and-bushing joints, UHMWPE tendons
+
+Size
+: 60 mm ankle diameter, 110–120 mm calf diameter, design envelope
+
+Setup
+: <span class="tv">[TO VERIFY: bench setup and load in the motion test]</span>
+{: .conditions}
 
 ## What we measured {#measured}
 
-<span class="tv">[TO WRITE from a public source]</span>
+<div class="table-frame table-wrap" tabindex="0" role="region" aria-labelledby="measured-cap">
+<table>
+<caption id="measured-cap">Range of motion per axis, as specified with the log · right ankle prototype · November 2025 · <span class="tv">[TO VERIFY: range reached under control on the bench at that date]</span></caption>
+<thead>
+<tr><th scope="col">Axis</th><th scope="col" class="num">Specified range (°)</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Plantar/dorsiflexion</th><td class="num">−50 to +25</td></tr>
+<tr><th scope="row">Inversion/eversion</th><td class="num">±25</td></tr>
+</tbody>
+</table>
+</div>
+
+Listed as validated in the README at that time: auto joint mapping with linear equations, and control of both axes at the same time.
+{: .table-note}
+
+Later, in April 2026, the README listed the ankle as validated as a single-controller baseline. In the July 2026 release, the control loop was bench-validated to 625 Hz on the ankle.
 
 ## What did not work, limits {#limits}
 
-<span class="tv">[TO WRITE from a public source]</span>
+- In the public ankle specification of December 2025, a month after this log, the test results read: single-axis range of motion smooth; ±8° error when both axes move together, with PID tuning still to do; tendon pre-tension set by hand, and inconsistent.
+- At that date, adaptive joint mapping and calibration adjustment were still in progress, and real-time trajectory control was still being refined.
+- The CAN command protocol between the host and the joint controller was still under development.
+- This log covers the ankle and the lower leg only. The knee came in the next log. Nothing here is walking.
+- The outer anatomical shell in the video is a future concept, not part of the prototype.
+- The roadmap section of the video, from 5:15, is out of date. The current licence path is in the repository.
+- As of November 2026, the mechanical parts are published as STL files only; STEP files and mechanical CAD sources are validation-gated, with no fixed date.
+{: .limits}
