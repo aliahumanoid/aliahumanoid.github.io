@@ -1,12 +1,32 @@
 {%- comment -%}
 Caption rail: kind badge · text. Inline, so it sits inside a <figcaption> or a <p>.
-Params: kind = hardware | simulation | cad | method · text (may carry <span class="tv"> markers, printed unescaped).
+Params: kind = hardware | simulation | cad | method · text (may carry <span class="tv"> markers, printed unescaped);
+or, in their place, slot = a _data/media.yml slot: its kind and rail (the build stops if the slot is not there).
+Optional: link = URL of a «Numbers →» link at the end of the rail · numbers="yes" (with slot) = «Numbers →» to
+the newest entry whose image.slot or clip.slot is that slot; no link when there is none.
+The build stops on purpose when the rail would print no text (ERROR-caption-rail-has-no-text).
 {%- endcomment -%}
-{%- case include.kind -%}
-{%- when "hardware" -%}{%- assign bc = "badge badge-hardware" -%}{%- assign bl = "Hardware" -%}
-{%- when "simulation" -%}{%- assign bc = "badge badge-simulation" -%}{%- assign bl = "Simulation" -%}
-{%- when "cad" -%}{%- assign bc = "badge" -%}{%- assign bl = "CAD render" -%}
-{%- when "method" -%}{%- assign bc = "badge" -%}{%- assign bl = "Method" -%}
-{%- else -%}{%- assign bc = "" -%}{%- assign bl = "" -%}
+{%- assign cr_kind = include.kind -%}
+{%- assign cr_text = include.text -%}
+{%- assign cr_link = include.link -%}
+{%- if include.slot -%}
+  {%- assign cr_m = site.data.media[include.slot] -%}
+  {%- unless cr_m -%}{% include ERROR-media-slot-not-in-media.yml.html %}{%- endunless -%}
+  {%- assign cr_kind = cr_m.kind -%}
+  {%- assign cr_text = cr_m.rail -%}
+  {%- if include.numbers == "yes" -%}
+    {%- for cr_p in site.posts -%}
+      {%- if cr_p.image.slot == include.slot or cr_p.clip.slot == include.slot -%}{%- assign cr_link = cr_p.url | relative_url -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endif -%}
+{%- comment -%} No text at all (no text=, an empty rail, or slot= given an undefined variable) stops the build. {%- endcomment -%}
+{%- if cr_text == nil or cr_text == "" -%}{% include ERROR-caption-rail-has-no-text.html %}{%- endif -%}
+{%- case cr_kind -%}
+{%- when "hardware" -%}{%- assign cr_bc = "badge badge-hardware" -%}{%- assign cr_bl = "Hardware" -%}
+{%- when "simulation" -%}{%- assign cr_bc = "badge badge-simulation" -%}{%- assign cr_bl = "Simulation" -%}
+{%- when "cad" -%}{%- assign cr_bc = "badge" -%}{%- assign cr_bl = "CAD render" -%}
+{%- when "method" -%}{%- assign cr_bc = "badge" -%}{%- assign cr_bl = "Method" -%}
+{%- else -%}{%- assign cr_bc = "" -%}{%- assign cr_bl = "" -%}
 {%- endcase -%}
-<span class="rail">{% if bl != "" %}<span class="{{ bc }}">{{ bl }}</span> · {% endif %}{{ include.text }}</span>
+<span class="rail">{% if cr_bl != "" %}<span class="{{ cr_bc }}">{{ cr_bl }}</span> · {% endif %}{{ cr_text }}{% if cr_link and cr_link != "" %} · <a href="{{ cr_link }}">Numbers →</a>{% endif %}</span>

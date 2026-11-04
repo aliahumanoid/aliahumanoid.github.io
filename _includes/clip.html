@@ -1,38 +1,39 @@
 {%- comment -%}
 Clip figure: the poster image, or a <video data-loop controls> (no autoplay) when
 /assets/media/<slot>.mp4 exists; caption rail below, then «What you see».
-Call: {% include clip.html slot="..." describe="..." %}
+Call: {% include clip.html slot="..." describe="..." %} (a slot that is not in media.yml stops the build)
 Optional params: alt (poster alt; defaults to the slot's alt) · kind / rail (caption-rail kind and text;
 default from _data/media.yml) · fig = figure number for the «FIG. n» line · link + link_text
 (a link after the rail, e.g. link="#measured", default text «Numbers →») · eager="yes" above the fold.
 describe may start with «What you see:»; otherwise the include adds it.
 {%- endcomment -%}
-{%- assign m = site.data.media[include.slot] -%}
-{%- assign mp4_path = '/assets/media/' | append: include.slot | append: '.mp4' -%}
-{%- assign mp4 = site.static_files | where: "path", mp4_path | first -%}
-{%- assign kind = include.kind | default: m.kind -%}
-{%- assign rail = include.rail | default: m.rail -%}
-{%- assign d0 = include.describe | slice: 0, 13 -%}
+{%- assign clip_m = site.data.media[include.slot] -%}
+{%- unless clip_m -%}{% include ERROR-media-slot-not-in-media.yml.html %}{%- endunless -%}
+{%- assign clip_mp4_path = '/assets/media/' | append: include.slot | append: '.mp4' -%}
+{%- assign clip_mp4 = site.static_files | where: "path", clip_mp4_path | first -%}
+{%- assign clip_kind = include.kind | default: clip_m.kind -%}
+{%- assign clip_rail = include.rail | default: clip_m.rail -%}
+{%- assign clip_d0 = include.describe | slice: 0, 13 -%}
 <figure class="fig clip">
 {%- if include.fig %}
 {% include dim.html n=include.fig %}
 {%- endif %}
 <div class="frame">
-{%- if mp4 %}
-<video data-loop controls muted playsinline preload="none" width="{{ m.w }}" height="{{ m.h }}" poster="{{ '/assets/media/' | append: include.slot | append: '-800.webp' | relative_url }}">
-<source src="{{ mp4_path | relative_url }}" type="video/mp4">
+{%- if clip_mp4 %}
+<video data-loop controls muted playsinline preload="none" width="{{ clip_m.w }}" height="{{ clip_m.h }}" poster="{{ '/assets/media/' | append: include.slot | append: '-800.webp' | relative_url }}">
+<source src="{{ clip_mp4_path | relative_url }}" type="video/mp4">
 </video>
 {%- else %}
 {% include media-img.html slot=include.slot alt=include.alt eager=include.eager sizes="(min-width: 64rem) 60rem, 100vw" %}
 {%- endif %}
 </div>
 <figcaption>
-{% include caption-rail.html kind=kind text=rail %}
+{% include caption-rail.html kind=clip_kind text=clip_rail %}
 {%- if include.link %}
 <a class="rail-link" href="{{ include.link }}">{{ include.link_text | default: "Numbers →" }}</a>
 {%- endif %}
 {%- if include.describe %}
-<span class="rail-describe">{% unless d0 == "What you see:" %}What you see: {% endunless %}{{ include.describe }}</span>
+<span class="rail-describe">{% unless clip_d0 == "What you see:" %}What you see: {% endunless %}{{ include.describe }}</span>
 {%- endif %}
 </figcaption>
 </figure>

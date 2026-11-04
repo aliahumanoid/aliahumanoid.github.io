@@ -54,14 +54,9 @@ sheet: Project
           <figure class="fig">
             {% include dim.html n=1 %}
             <div class="frame">
-              <img src="{{ '/assets/media/scale_render-800.webp' | relative_url }}"
-                   srcset="{{ '/assets/media/scale_render-800.webp' | relative_url }} 800w, {{ '/assets/media/scale_render-1600.webp' | relative_url }} 1600w"
-                   sizes="(min-width: 80rem) 48rem, 100vw"
-                   alt="CAD render, side view: the lower leg drawn inside a human outline."
-                   width="1600" height="856" loading="lazy" decoding="async">
+              {% include media-img.html slot="scale_render" sizes="(min-width: 80rem) 48rem, 100vw" %}
             </div>
-            {%- capture prj_cap %}Lower leg inside a human outline · design, not hardware <span class="tv">[TO VERIFY outline provenance]</span>{% endcapture %}
-            <figcaption>{% include caption-rail.html kind="cad" text=prj_cap %}</figcaption>
+            <figcaption>{% include caption-rail.html slot="scale_render" %}</figcaption>
           </figure>
         </div>
       </section>

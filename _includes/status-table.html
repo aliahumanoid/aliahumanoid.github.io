@@ -1,9 +1,12 @@
 {%- comment -%}
 Parts table from site.data.status.parts. Real <table> in a frame that scrolls sideways on its own,
 so the page never does (table min-width 34rem). State is the second column: symbol + text.
+The symbol comes from states by key (_includes/state-sym.html): a state that is missing, empty or not a key of
+states stops the build. entry (optional) = a post filename without extension, matched exactly; a non-empty entry
+that names no post stops the build (ERROR-status-part-entry-names-no-post).
 Params (optional): labelledby = id of the section heading; without it the table is named by aria-label.
 {%- endcomment -%}
-{%- assign st = site.data.status -%}
+{%- assign stt_status = site.data.status -%}
 <div class="table-frame" tabindex="0" role="region" {% if include.labelledby %}aria-labelledby="{{ include.labelledby }}"{% else %}aria-label="Where things stand"{% endif %}>
 <table class="status-table"{% if include.labelledby %} aria-labelledby="{{ include.labelledby }}"{% else %} aria-label="Where things stand"{% endif %}>
 <thead>
@@ -15,14 +18,13 @@ Params (optional): labelledby = id of the section heading; without it the table 
 </tr>
 </thead>
 <tbody>
-{%- for stt_p in st.parts %}
-{%- assign stt_s = st.states | where: "key", stt_p.state | first %}
+{%- for stt_p in stt_status.parts %}
 {%- assign stt_last = stt_p.state_label | slice: -1, 1 %}
-{%- assign st_post = nil %}
-{%- if stt_p.entry and stt_p.entry != "" %}{% assign st_post = site.posts | where_exp: "x", "x.path contains stt_p.entry" | first %}{% endif %}
+{%- assign stt_post = nil %}
+{%- if stt_p.entry and stt_p.entry != "" %}{% assign stt_file = "/" | append: stt_p.entry | append: "." %}{% assign stt_post = site.posts | where_exp: "stt_x", "stt_x.path contains stt_file" | first %}{% unless stt_post %}{% include ERROR-status-part-entry-names-no-post.html %}{% endunless %}{% endif %}
 <tr>
 <th scope="row">{{ stt_p.name }}</th>
-<td><span class="state-sym" aria-hidden="true">{{ stt_s.symbol }}</span>{% if st_post %}<a href="{{ st_post.url | relative_url }}"><strong>{{ stt_p.state_label }}</strong></a>{% else %}<strong>{{ stt_p.state_label }}</strong>{% endif %}{% if stt_p.detail and stt_p.detail != "" %}{% if stt_last == "." %} {% else %}, {% endif %}{{ stt_p.detail }}{% endif %}</td>
+<td>{% include state-sym.html key=stt_p.state class="state-sym" %}{% if stt_post %}<a href="{{ stt_post.url | relative_url }}"><strong>{{ stt_p.state_label }}</strong></a>{% else %}<strong>{{ stt_p.state_label }}</strong>{% endif %}{% if stt_p.detail and stt_p.detail != "" %}{% if stt_last == "." %} {% else %}, {% endif %}{{ stt_p.detail }}{% endif %}</td>
 <td class="num">{% if stt_p.dof and stt_p.dof != "" %}{{ stt_p.dof }}{% else %}<span aria-hidden="true">—</span>{% endif %}</td>
 <td>{% if stt_p.drive and stt_p.drive != "" %}{{ stt_p.drive }}{% else %}<span aria-hidden="true">—</span>{% endif %}</td>
 </tr>

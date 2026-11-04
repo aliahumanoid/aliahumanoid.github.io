@@ -13,11 +13,11 @@ Scrolls inside its frame on phones (table min-width 40rem). Cells may carry <spa
 </tr>
 </thead>
 <tbody>
-{%- for r in site.data.licences.rows %}
+{%- for lt_r in site.data.licences.rows %}
 <tr>
-<th scope="row">{{ r.layer }}</th>
-<td>{{ r.licence }}</td>
-<td>{{ r.practice }}</td>
+<th scope="row">{{ lt_r.layer }}</th>
+<td>{{ lt_r.licence }}</td>
+<td>{{ lt_r.practice }}</td>
 </tr>
 {%- endfor %}
 </tbody>

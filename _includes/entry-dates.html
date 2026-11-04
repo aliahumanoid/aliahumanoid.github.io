@@ -4,7 +4,7 @@ Sets, for the caller: ed_pub = the entry's own day, only with date_precision day
 entry dated to the month has no day to give); ed_upd = the latest of ed_pub, last_modified_at (the day the
 entry was written on the site) and its corrections' dates. Those two are checked as written (YYYY-MM-DD),
 before any date filter: «Oct 2026» would otherwise become 2026-10-01, an invented day.
-The build stops on purpose for an unknown date_precision, a value that is not a calendar day, or an entry
+The build stops on purpose for an unknown date_precision, a value that is not a calendar day (2026-02-31 and «2026-1x-05» included), or an entry
 with no true day at all (month or year precision without last_modified_at).
 Call: {% include entry-dates.html entry=post %}
 {%- endcomment -%}
@@ -24,6 +24,11 @@ Call: {% include entry-dates.html entry=post %}
     {%- assign ed_s1 = ed_d | slice: 4, 1 -%}
     {%- assign ed_s2 = ed_d | slice: 7, 1 -%}
     {%- if ed_d.size != 10 or ed_s1 != "-" or ed_s2 != "-" or ed_y < 2000 or ed_m < 1 or ed_m > 12 or ed_dd < 1 or ed_dd > 31 -%}{% include ERROR-entry-date-is-not-a-calendar-day.html %}{%- endif -%}
+    {%- comment -%} Round trips, as in last-updated.html: the digits rebuilt from the numbers (plus: 0 reads «1x» as 1)
+    and the day as the calendar sees it (2026-02-31 becomes 2026-03-03). Either differing stops the build. {%- endcomment -%}
+    {%- capture ed_rt -%}{{ ed_y }}-{{ ed_m | prepend: "0" | slice: -2, 2 }}-{{ ed_dd | prepend: "0" | slice: -2, 2 }}{%- endcapture -%}
+    {%- assign ed_cal = ed_d | date: "%Y-%m-%d" -%}
+    {%- if ed_rt != ed_d or ed_cal != ed_d -%}{% include ERROR-entry-date-is-not-a-calendar-day.html %}{%- endif -%}
     {%- if ed_d > ed_upd -%}{%- assign ed_upd = ed_d -%}{%- endif -%}
   {%- endif -%}
 {%- endfor -%}

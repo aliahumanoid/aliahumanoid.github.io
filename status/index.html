@@ -4,18 +4,18 @@ title: Status
 section: status
 sheet: Status
 ---
+{%- comment -%}
+Living claims come from _data/status.yml, figure captions and default alts from _data/media.yml; none is copied here.
+«Numbers →» on FIG. 1 goes to the entry whose image.slot or clip.slot is the figure's slot; no link if there is none.
+The build stops when not_shown is empty (section 05 would print a heading over an empty list).
+{%- endcomment -%}
 {%- assign s = site.data.status -%}
-{%- assign updated = s.updated | date: "%Y-%m-%d" -%}
-{%- comment -%} «Numbers →» on FIG. 1 goes to the 27 Aug 2026 hip entry, found by date; no link if it is not there. {%- endcomment -%}
-{%- assign hip_url = "" -%}
-{%- for p in site.posts -%}
-  {%- assign d = p.date | date: "%Y-%m-%d" -%}
-  {%- if d == "2026-08-27" and p.shown == "hardware" -%}{%- assign hip_url = p.url -%}{%- break -%}{%- endif -%}
-{%- endfor -%}
+{%- include status-check.html -%}
+{%- if s.not_shown == nil or s.not_shown.size == 0 -%}{% include ERROR-status-not_shown-is-empty.html %}{%- endif -%}
 <div class="band page-head">
   <div class="wrap">
     <h1>Status</h1>
-    <p class="st-updated">Last updated {% if s.updated contains "YYYY" %}<span class="tv">{{ s.updated }}</span>{% elsif s.updated %}<time datetime="{{ updated }}">{{ updated }}</time>{% else %}<span class="tv">&lt;YYYY-MM-DD&gt;</span>{% endif %}</p>
+    <p class="st-updated">{% include last-updated.html %}</p>
     <p class="lede">{% if s.phase %}<strong>{{ s.phase }}</strong> {% endif %}{{ s.phase_line }}</p>
   </div>
 </div>
@@ -27,22 +27,12 @@ sheet: Status
       <h2 id="states-h">State definitions</h2>
     </div>
     <dl class="st-defs">
+      {%- for state in s.states %}
       <div>
-        <dt><span class="sym" aria-hidden="true">✓</span>Validated on the bench</dt>
-        <dd>passed the bench tests in the linked entry, under the conditions stated there; single joints as single-controller baselines.</dd>
+        <dt><span class="sym" aria-hidden="true">{{ state.symbol }}</span>{{ state.label }}</dt>
+        <dd>{{ state.definition }}</dd>
       </div>
-      <div>
-        <dt><span class="sym" aria-hidden="true">◐</span>On the bench</dt>
-        <dd>the hardware runs; tests are in progress.</dd>
-      </div>
-      <div>
-        <dt><span class="sym" aria-hidden="true">⬚</span>Simulation only</dt>
-        <dd>shown in a physics simulation of our model, not on hardware.</dd>
-      </div>
-      <div>
-        <dt><span class="sym" aria-hidden="true">○</span>Not shown yet</dt>
-        <dd>no public evidence so far.</dd>
-      </div>
+      {%- endfor %}
     </dl>
   </div>
 </section>
@@ -72,24 +62,23 @@ sheet: Status
       <figure class="fig st-fig">
         {% include dim.html n=1 %}
         <div class="frame">
-          <img src="{{ '/assets/media/hip_poster_45-800.webp' | relative_url }}" alt="The right hip prototype on the bench: tendon pulley and thigh mount, still frame from the August 2026 clip." width="888" height="1110" loading="lazy" decoding="async">
+          {% include media-img.html slot="hip_poster_45" %}
         </div>
-        {%- capture fig1 -%}Right hip, two tendon-driven axes · Bench, free swing, no external load · <span class="tv">[speed TO VERIFY]</span> · Aug 2026{% if hip_url != "" %} · <a href="{{ hip_url | relative_url }}">Numbers →</a>{% endif %}{%- endcapture %}
-        <figcaption>{% include caption-rail.html kind="hardware" text=fig1 %}</figcaption>
+        <figcaption>{% include caption-rail.html slot="hip_poster_45" numbers="yes" %}</figcaption>
       </figure>
       <figure class="fig st-fig">
         {% include dim.html n=2 %}
         <div class="frame">
-          <img src="{{ '/assets/media/knee_jl2_45-800.webp' | relative_url }}" alt="The right knee prototype on the bench, hanging free with the knee flexed: still frame from Joint Design Log #002." width="800" height="1000" loading="lazy" decoding="async">
+          {% include media-img.html slot="knee_jl2_45" alt="The right knee prototype on the bench, hanging free with the knee flexed: still frame from Joint Design Log #002." %}
         </div>
-        <figcaption>{% include caption-rail.html kind="hardware" text="Knee (right), 1 DOF, one antagonistic tendon pair · Bench, hanging free · from Joint Design Log #002 · Jan 2026" %}</figcaption>
+        <figcaption>{% include caption-rail.html slot="knee_jl2_45" %}</figcaption>
       </figure>
       <figure class="fig st-fig">
         {% include dim.html n=3 %}
         <div class="frame">
-          <img src="{{ '/assets/media/ankle_still-800.webp' | relative_url }}" alt="The right ankle prototype, two axes, photographed on a cutting mat with its antagonistic tendons." width="800" height="1000" loading="lazy" decoding="async">
+          {% include media-img.html slot="ankle_still" alt="The right ankle prototype, two axes, photographed on a cutting mat with its antagonistic tendons." %}
         </div>
-        <figcaption>{% include caption-rail.html kind="hardware" text="Ankle (right), 2 DOF, antagonistic tendons · Prototype photo · Oct 2025" %}</figcaption>
+        <figcaption>{% include caption-rail.html slot="ankle_still" %}</figcaption>
       </figure>
     </div>
 
@@ -115,10 +104,10 @@ sheet: Status
       <figure class="fig sim-fig">
         {% include dim.html n=4 %}
         <div class="frame frame-sim">
-          <img src="{{ '/assets/media/sim_poster-800.webp' | relative_url }}" alt="Simulation frame: the 12-DOF legs walking on a grid floor." width="800" height="1000" loading="lazy" decoding="async">
+          {% include media-img.html slot="sim_poster" %}
           <span class="badge badge-simulation fig-label">SIMULATION</span>
         </div>
-        <figcaption>{% include caption-rail.html kind="simulation" text="12-DOF legs, walking gait · motion-tracking policy, mjlab · Jun 2026" %}</figcaption>
+        <figcaption>{% include caption-rail.html slot="sim_poster" %}</figcaption>
       </figure>
       <div class="sim-list">
         <p class="credit">Simulation, not hardware. Built on the open-source mjlab framework, with BeyondMimic-style motion tracking.</p>
@@ -140,11 +129,9 @@ sheet: Status
       <h2 id="not-shown-h">Not shown yet</h2>
     </div>
     <ul class="st-list">
-      <li><span class="sym" aria-hidden="true">○</span><span>the three hip axes validated together;</span></li>
-      <li><span class="sym" aria-hidden="true">○</span><span>hip, knee and ankle on one host;</span></li>
-      <li><span class="sym" aria-hidden="true">○</span><span>walking on hardware;</span></li>
-      <li><span class="sym" aria-hidden="true">○</span><span>transfer from simulation to hardware, which first needs a foot sole, power boards at scale and batteries;</span></li>
-      <li><span class="sym" aria-hidden="true">○</span><span>a high-current stress test of the power board.</span></li>
+      {%- for item in s.not_shown %}
+      <li>{% include state-sym.html key="not-shown" %}<span>{{ item }}</span></li>
+      {%- endfor %}
     </ul>
   </div>
 </section>

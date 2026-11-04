@@ -1,0 +1,34 @@
+{%- comment -%}
+Presence check for _data/status.yml, run once at the top of Home and Status. Every living claim the pages print
+must be there and not empty, or the build stops (ERROR-status-yml-is-missing-<field>): a missing value would leave
+a label or a separator with nothing after it. Checks that depend on the value live where it is printed:
+last-updated.html (updated), state-sym.html (state keys), status-table.html (parts entry), Home (hero_entry, not_shown).
+Call: {% include status-check.html %}
+{%- endcomment -%}
+{%- assign sc_d = site.data.status -%}
+{%- assign sc_keys = "phase,phase_line,next_in_order,licence_line" | split: "," -%}
+{%- for sc_k in sc_keys -%}
+  {%- capture sc_v -%}{{ sc_d[sc_k] | join: "" | strip }}{%- endcapture -%}
+  {%- if sc_v == "" -%}{% include ERROR-status-yml-is-missing-{{ sc_k }}.html %}{%- endif -%}
+{%- endfor -%}
+{%- assign sc_n = sc_d.proof_line | size -%}
+{%- if sc_n == 0 -%}{% include ERROR-status-yml-is-missing-proof_line.html %}{%- endif -%}
+{%- for sc_i in sc_d.proof_line -%}
+  {%- capture sc_v -%}{{ sc_i.text | strip }}{%- endcapture -%}
+  {%- if sc_v == "" -%}{% include ERROR-status-yml-is-missing-proof_line-text.html %}{%- endif -%}
+{%- endfor -%}
+{%- for sc_i in sc_d.states -%}
+  {%- capture sc_v -%}{{ sc_i.key | strip }}|{{ sc_i.symbol | strip }}|{{ sc_i.label | strip }}|{{ sc_i.definition | strip }}{%- endcapture -%}
+  {%- assign sc_parts = sc_v | split: "|" -%}
+  {%- assign sc_c0 = sc_v | slice: 0 -%}
+  {%- if sc_v contains "||" or sc_c0 == "|" or sc_parts.size != 4 -%}{% include ERROR-status-yml-is-missing-a-state-field.html %}{%- endif -%}
+{%- endfor -%}
+{%- for sc_i in sc_d.parts -%}
+  {%- capture sc_v -%}{{ sc_i.name | strip }}{%- endcapture -%}
+  {%- capture sc_w -%}{{ sc_i.state_label | strip }}{%- endcapture -%}
+  {%- if sc_v == "" or sc_w == "" -%}{% include ERROR-status-yml-is-missing-a-part-name-or-state_label.html %}{%- endif -%}
+{%- endfor -%}
+{%- for sc_i in sc_d.not_shown -%}
+  {%- capture sc_v -%}{{ sc_i | strip }}{%- endcapture -%}
+  {%- if sc_v == "" -%}{% include ERROR-status-yml-is-missing-a-not_shown-item.html %}{%- endif -%}
+{%- endfor -%}

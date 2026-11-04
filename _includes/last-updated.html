@@ -1,0 +1,27 @@
+{%- comment -%}
+«Last updated» for Home and Status, from _data/status.yml updated: prints «Last updated » and the value.
+A placeholder (it contains YYYY) is printed unescaped inside <span class="tv">; a calendar day written as
+YYYY-MM-DD (a YAML date or a quoted string) as <time>. The value is checked as written, before any date
+filter: «Nov 2026» would otherwise become an invented day. The build stops on purpose when updated is
+missing or empty (ERROR-status-updated-is-missing), or is anything else, a day the calendar does not have
+(2026-02-30) included (ERROR-status-updated-is-not-a-calendar-day).
+Call: {% include last-updated.html %}
+{%- endcomment -%}
+{%- capture lu_d -%}{{ site.data.status.updated }}{%- endcapture -%}
+{%- if lu_d == "" -%}{% include ERROR-status-updated-is-missing.html %}{%- endif -%}
+{%- if lu_d contains "YYYY" -%}
+Last updated <span class="tv">{{ lu_d }}</span>
+{%- else -%}
+  {%- assign lu_y = lu_d | slice: 0, 4 | plus: 0 -%}
+  {%- assign lu_m = lu_d | slice: 5, 2 | plus: 0 -%}
+  {%- assign lu_dd = lu_d | slice: 8, 2 | plus: 0 -%}
+  {%- assign lu_s1 = lu_d | slice: 4, 1 -%}
+  {%- assign lu_s2 = lu_d | slice: 7, 1 -%}
+  {%- if lu_d.size != 10 or lu_s1 != "-" or lu_s2 != "-" or lu_y < 2000 or lu_m < 1 or lu_m > 12 or lu_dd < 1 or lu_dd > 31 -%}{% include ERROR-status-updated-is-not-a-calendar-day.html %}{%- endif -%}
+  {%- comment -%} Round trips: the digits rebuilt from the numbers (plus: 0 reads «1x» as 1), and the day as the
+  calendar sees it (2026-02-30 becomes 2026-03-02). Either differing from the value as written stops the build. {%- endcomment -%}
+  {%- capture lu_rt -%}{{ lu_y }}-{{ lu_m | prepend: "0" | slice: -2, 2 }}-{{ lu_dd | prepend: "0" | slice: -2, 2 }}{%- endcapture -%}
+  {%- assign lu_cal = lu_d | date: "%Y-%m-%d" -%}
+  {%- if lu_rt != lu_d or lu_cal != lu_d -%}{% include ERROR-status-updated-is-not-a-calendar-day.html %}{%- endif -%}
+Last updated <time datetime="{{ lu_d }}">{{ lu_d }}</time>
+{%- endif -%}

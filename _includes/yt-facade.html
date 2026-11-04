@@ -7,9 +7,9 @@ the shared nocookie line once above several facades · watch="no" when the page 
 «Watch on YouTube ↗» link.
 The page writes the heading (e.g. «Joint Design Log #002: the knee · 26 Jan 2026») and, if wanted, a caption rail.
 {%- endcomment -%}
-{%- assign yt_url = "https://www.youtube.com/watch?v=" | append: include.id -%}
+{%- assign ytf_url = "https://www.youtube.com/watch?v=" | append: include.id -%}
 <div class="yt">
-<a class="yt-facade frame" href="{{ yt_url }}" data-yt="{{ include.id }}" data-title="{{ include.title | escape }}" aria-label="Play {{ include.label | default: include.title | escape }} from YouTube">
+<a class="yt-facade frame" href="{{ ytf_url }}" data-yt="{{ include.id }}" data-title="{{ include.title | escape }}" aria-label="Play {{ include.label | default: include.title | escape }} from YouTube">
 {% include media-img.html slot=include.thumb alt=include.alt sizes="(min-width: 64rem) 25rem, 100vw" %}
 <span class="yt-play"><svg width="8" height="10" viewBox="0 0 8 10" aria-hidden="true" focusable="false"><path d="M0 0L8 5L0 10Z"/></svg>Play</span>
 </a>
@@ -17,6 +17,6 @@ The page writes the heading (e.g. «Joint Design Log #002: the knee · 26 Jan 20
 <p class="yt-note">Plays from YouTube (youtube-nocookie.com) when you press play; nothing loads from YouTube before that.</p>
 {%- endunless %}
 {%- unless include.watch == "no" %}
-<a class="yt-watch" href="{{ yt_url }}">Watch on YouTube ↗</a>
+<a class="yt-watch" href="{{ ytf_url }}">Watch on YouTube ↗</a>
 {%- endunless %}
 </div>

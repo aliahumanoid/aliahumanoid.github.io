@@ -1,18 +1,27 @@
 # Image slots. Files: /assets/media/<slot>-800.webp, plus <slot>-1600.webp only when the master is
 # at least 1600 px wide (media-img.html adds the srcset then); a clip adds /assets/media/<slot>.mp4. w and h = the master's size, used for width/height.
-# kind = caption-rail kind; alt and rail = the approved copy. Pages may pass their own alt.
+# kind = caption-rail kind; alt and rail = the approved copy. Two crops of one clip share one rail through a
+# YAML anchor (&name) and alias (*name), so the caption is written once. Rendered from here, through media-img.html,
+# caption-rail.html (slot=), clip.html, yt-facade.html and _layouts/entry.html (an entry's image figure:
+# its kind and rail, passed to caption-rail.html as kind=/text=): every figure on Home (the hero, i.e. the slot of
+# status.yml hero_entry, the simulation, Joint Design Log and project figures), on Status (its four figures)
+# and on Project (the scale figure), and on the entry pages (clip, image, YouTube thumbnail). Home, Status and
+# Project keep no copy of a rail or of a default alt. A page may pass its own alt (Status does for the knee and
+# the ankle); an entry's own image and its share metadata use the entry's front matter image.alt.
+# The build stops on purpose (ERROR-media-slot-not-in-media.yml) when a page or include asks for a slot that is not here,
+# and (ERROR-caption-rail-has-no-text) when a rail would print empty.
 hip_poster_169:
   w: 1080
   h: 608
   kind: hardware
   alt: "The right hip prototype on the bench: close-up of the tendon pulley and the thigh mount."
-  rail: 'Right hip, two tendon-driven axes · Bench, free swing, no external load · <span class="tv">[speed TO VERIFY]</span> · Aug 2026'
+  rail: &hip_aug_rail 'Right hip, two tendon-driven axes · Bench, free swing, no external load · <span class="tv">[speed TO VERIFY]</span> · Aug 2026'
 hip_poster_45:
   w: 888
   h: 1110
   kind: hardware
   alt: "The right hip prototype on the bench: tendon pulley and thigh mount, still frame from the August 2026 clip."
-  rail: 'Right hip, two tendon-driven axes · Bench, free swing, no external load · <span class="tv">[speed TO VERIFY]</span> · Aug 2026'
+  rail: *hip_aug_rail  # same clip, 4:5 crop: one rail for both
 knee_jl2_45:
   w: 800
   h: 1000

@@ -1,0 +1,14 @@
+{%- comment -%}
+State symbol from _data/status.yml states, by key: <span class="sym" aria-hidden="true">✓</span>, no space
+around it (the text next to it is the caller's). Call: {% include state-sym.html key=part.state %}
+Optional: class (default "sym"; the status table uses "state-sym").
+The build stops on purpose when the key is missing or empty (ERROR-state-key-is-missing) or is not a key of
+states (ERROR-unknown-state-key): a symbol must never go missing or be wrong silently. The missing-key check
+comes first because the where filter returns its whole input for a nil value, so its first item would be
+«validated».
+{%- endcomment -%}
+{%- if include.key == nil or include.key == "" -%}{% include ERROR-state-key-is-missing.html %}{%- endif -%}
+{%- assign ss_s = site.data.status.states | where: "key", include.key | first -%}
+{%- if ss_s -%}<span class="{{ include.class | default: 'sym' }}" aria-hidden="true">{{ ss_s.symbol }}</span>
+{%- else -%}{% include ERROR-unknown-state-key.html %}
+{%- endif -%}
