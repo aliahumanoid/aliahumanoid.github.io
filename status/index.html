@@ -12,7 +12,7 @@ sheet: Status
   {%- assign d = p.date | date: "%Y-%m-%d" -%}
   {%- if d == "2026-08-27" and p.shown == "hardware" -%}{%- assign hip_url = p.url -%}{%- break -%}{%- endif -%}
 {%- endfor -%}
-<div class="band st-head">
+<div class="band page-head">
   <div class="wrap">
     <h1>Status</h1>
     <p class="st-updated">Last updated {% if s.updated contains "YYYY" %}<span class="tv">{{ s.updated }}</span>{% elsif s.updated %}<time datetime="{{ updated }}">{{ updated }}</time>{% else %}<span class="tv">&lt;YYYY-MM-DD&gt;</span>{% endif %}</p>
@@ -20,36 +20,36 @@ sheet: Status
   </div>
 </div>
 
-<section class="st-sec" id="states" aria-labelledby="states-h">
+<section class="sec" id="states" aria-labelledby="states-h">
   <div class="wrap">
-    <div class="st-sec-head">
+    <div class="sec-head">
       <span class="sheet-no" aria-hidden="true">01</span>
       <h2 id="states-h">State definitions</h2>
     </div>
     <dl class="st-defs">
       <div>
-        <dt><span class="st-sym" aria-hidden="true">✓</span>Validated on the bench</dt>
+        <dt><span class="sym" aria-hidden="true">✓</span>Validated on the bench</dt>
         <dd>passed the bench tests in the linked entry, under the conditions stated there; single joints as single-controller baselines.</dd>
       </div>
       <div>
-        <dt><span class="st-sym" aria-hidden="true">◐</span>On the bench</dt>
+        <dt><span class="sym" aria-hidden="true">◐</span>On the bench</dt>
         <dd>the hardware runs; tests are in progress.</dd>
       </div>
       <div>
-        <dt><span class="st-sym" aria-hidden="true">⬚</span>Simulation only</dt>
+        <dt><span class="sym" aria-hidden="true">⬚</span>Simulation only</dt>
         <dd>shown in a physics simulation of our model, not on hardware.</dd>
       </div>
       <div>
-        <dt><span class="st-sym" aria-hidden="true">○</span>Not shown yet</dt>
+        <dt><span class="sym" aria-hidden="true">○</span>Not shown yet</dt>
         <dd>no public evidence so far.</dd>
       </div>
     </dl>
   </div>
 </section>
 
-<section class="st-sec" id="parts" aria-labelledby="parts-h">
+<section class="sec" id="parts" aria-labelledby="parts-h">
   <div class="wrap">
-    <div class="st-sec-head">
+    <div class="sec-head">
       <span class="sheet-no" aria-hidden="true">02</span>
       <h2 id="parts-h">Where things stand</h2>
     </div>
@@ -60,42 +60,42 @@ sheet: Status
   </div>
 </section>
 
-<section class="st-sec" id="shown" aria-labelledby="shown-h">
+<section class="sec" id="shown" aria-labelledby="shown-h">
   <div class="wrap">
-    <div class="st-sec-head">
+    <div class="sec-head">
       <span class="sheet-no" aria-hidden="true">03</span>
       <h2 id="shown-h">What we have shown</h2>
     </div>
     <p class="st-intro">Every result carries its conditions. Hardware and simulation are kept apart. Each card links to a dated entry with the full numbers and what did not work.</p>
 
     <div class="st-figs">
-      <figure class="st-fig">
-        <p class="st-dim" aria-hidden="true"><span>FIG. 1</span></p>
-        <div class="st-frame">
+      <figure class="fig st-fig">
+        {% include dim.html n=1 %}
+        <div class="frame">
           <img src="{{ '/assets/media/hip_poster_45-800.webp' | relative_url }}" alt="The right hip prototype on the bench: tendon pulley and thigh mount, still frame from the August 2026 clip." width="888" height="1110" loading="lazy" decoding="async">
         </div>
         {%- capture fig1 -%}Right hip, two tendon-driven axes · Bench, free swing, no external load · <span class="tv">[speed TO VERIFY]</span> · Aug 2026{% if hip_url != "" %} · <a href="{{ hip_url | relative_url }}">Numbers →</a>{% endif %}{%- endcapture %}
         <figcaption>{% include caption-rail.html kind="hardware" text=fig1 %}</figcaption>
       </figure>
-      <figure class="st-fig">
-        <p class="st-dim" aria-hidden="true"><span>FIG. 2</span></p>
-        <div class="st-frame">
+      <figure class="fig st-fig">
+        {% include dim.html n=2 %}
+        <div class="frame">
           <img src="{{ '/assets/media/knee_jl2_45-800.webp' | relative_url }}" alt="The right knee prototype on the bench, hanging free with the knee flexed: still frame from Joint Design Log #002." width="800" height="1000" loading="lazy" decoding="async">
         </div>
         <figcaption>{% include caption-rail.html kind="hardware" text="Knee (right), 1 DOF, one antagonistic tendon pair · Bench, hanging free · from Joint Design Log #002 · Jan 2026" %}</figcaption>
       </figure>
-      <figure class="st-fig">
-        <p class="st-dim" aria-hidden="true"><span>FIG. 3</span></p>
-        <div class="st-frame">
+      <figure class="fig st-fig">
+        {% include dim.html n=3 %}
+        <div class="frame">
           <img src="{{ '/assets/media/ankle_still-800.webp' | relative_url }}" alt="The right ankle prototype, two axes, photographed on a cutting mat with its antagonistic tendons." width="800" height="1000" loading="lazy" decoding="async">
         </div>
         <figcaption>{% include caption-rail.html kind="hardware" text="Ankle (right), 2 DOF, antagonistic tendons · Prototype photo · Oct 2025" %}</figcaption>
       </figure>
     </div>
 
-    <div class="st-group">
-      <h3 class="st-kicker">On hardware</h3>
-      <div class="st-cards">
+    <div class="shown-hw">
+      <h3 class="label">On hardware</h3>
+      <div class="card-list rows">
         {%- assign hw = site.posts | where: "shown", "hardware" | sort: "card_order" %}
         {%- for post in hw %}
         {% include card.html entry=post image="no" %}
@@ -105,24 +105,24 @@ sheet: Status
   </div>
 </section>
 
-<section class="st-sec st-sim" id="simulation" aria-labelledby="simulation-h">
+<section class="sec sec-sim" id="simulation" aria-labelledby="simulation-h">
   <div class="wrap">
-    <div class="st-sec-head">
+    <div class="sec-head">
       <span class="sheet-no" aria-hidden="true">04</span>
       <h2 id="simulation-h">In simulation only</h2>
     </div>
-    <div class="st-simbox">
-      <figure class="st-fig st-simfig">
-        <p class="st-dim" aria-hidden="true"><span>FIG. 4</span></p>
-        <div class="st-stack">
+    <div class="sim-panel">
+      <figure class="fig sim-fig">
+        {% include dim.html n=4 %}
+        <div class="frame frame-sim">
           <img src="{{ '/assets/media/sim_poster-800.webp' | relative_url }}" alt="Simulation frame: the 12-DOF legs walking on a grid floor." width="800" height="1000" loading="lazy" decoding="async">
-          <span class="badge badge-simulation">SIMULATION</span>
+          <span class="badge badge-simulation fig-label">SIMULATION</span>
         </div>
         <figcaption>{% include caption-rail.html kind="simulation" text="12-DOF legs, walking gait · motion-tracking policy, mjlab · Jun 2026" %}</figcaption>
       </figure>
-      <div class="st-simtext">
-        <p class="st-credit">Simulation, not hardware. Built on the open-source mjlab framework, with BeyondMimic-style motion tracking.</p>
-        <div class="st-cards">
+      <div class="sim-list">
+        <p class="credit">Simulation, not hardware. Built on the open-source mjlab framework, with BeyondMimic-style motion tracking.</p>
+        <div class="card-list">
           {%- assign sim = site.posts | where: "shown", "simulation" | sort: "card_order" %}
           {%- for post in sim %}
           {% include card.html entry=post level=3 image="no" %}
@@ -133,25 +133,25 @@ sheet: Status
   </div>
 </section>
 
-<section class="st-sec" id="not-shown" aria-labelledby="not-shown-h">
+<section class="sec" id="not-shown" aria-labelledby="not-shown-h">
   <div class="wrap">
-    <div class="st-sec-head">
+    <div class="sec-head">
       <span class="sheet-no" aria-hidden="true">05</span>
       <h2 id="not-shown-h">Not shown yet</h2>
     </div>
     <ul class="st-list">
-      <li><span class="st-sym" aria-hidden="true">○</span><span>the three hip axes validated together;</span></li>
-      <li><span class="st-sym" aria-hidden="true">○</span><span>hip, knee and ankle on one host;</span></li>
-      <li><span class="st-sym" aria-hidden="true">○</span><span>walking on hardware;</span></li>
-      <li><span class="st-sym" aria-hidden="true">○</span><span>transfer from simulation to hardware, which first needs a foot sole, power boards at scale and batteries;</span></li>
-      <li><span class="st-sym" aria-hidden="true">○</span><span>a high-current stress test of the power board.</span></li>
+      <li><span class="sym" aria-hidden="true">○</span><span>the three hip axes validated together;</span></li>
+      <li><span class="sym" aria-hidden="true">○</span><span>hip, knee and ankle on one host;</span></li>
+      <li><span class="sym" aria-hidden="true">○</span><span>walking on hardware;</span></li>
+      <li><span class="sym" aria-hidden="true">○</span><span>transfer from simulation to hardware, which first needs a foot sole, power boards at scale and batteries;</span></li>
+      <li><span class="sym" aria-hidden="true">○</span><span>a high-current stress test of the power board.</span></li>
     </ul>
   </div>
 </section>
 
-<section class="st-sec" id="limits" aria-labelledby="limits-h">
+<section class="sec" id="limits" aria-labelledby="limits-h">
   <div class="wrap">
-    <div class="st-sec-head">
+    <div class="sec-head">
       <span class="sheet-no" aria-hidden="true">06</span>
       <h2 id="limits-h">Known limits</h2>
     </div>

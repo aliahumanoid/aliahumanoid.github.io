@@ -15,9 +15,9 @@ describe may start with «What you see:»; otherwise the include adds it.
 {%- assign d0 = include.describe | slice: 0, 13 -%}
 <figure class="fig clip">
 {%- if include.fig %}
-<div class="fig-no" aria-hidden="true">FIG. {{ include.fig }}</div>
+{% include dim.html n=include.fig %}
 {%- endif %}
-<div class="fig-frame">
+<div class="frame">
 {%- if mp4 %}
 <video data-loop controls muted playsinline preload="none" width="{{ m.w }}" height="{{ m.h }}" poster="{{ '/assets/media/' | append: include.slot | append: '-800.webp' | relative_url }}">
 <source src="{{ mp4_path | relative_url }}" type="video/mp4">

@@ -5,6 +5,17 @@ layout: default
 Update entry, fixed order: title, date, kind, evidence, joint, «Video at 1x speed unless noted»
 (only with a clip), correction box (if any), summary, media with caption rail and «What you see»,
 then the body (What we tested · Conditions · What we measured · What did not work, limits), Links, previous/next.
+Body authoring rules (assets/css/site.css styles only these forms):
+- Tables: always inside <div class="table-frame table-wrap" markdown="1"> … </div>, with a blank line
+  before and after the pipe table; the table then scrolls inside its frame, never the page. A bare
+  pipe table gets no frame or type (it only scrolls by itself). Kramdown writes column alignment (---:)
+  as inline style, which the CSP blocks: a table with number columns is written in HTML with class="num"
+  on the numeric th and td (see the 27 Aug 2026 hip entry). Keep long unbroken paths or URLs out of
+  table cells (the other columns shrink to their narrowest); put them in the text or in Links.
+- Figures and clips: the same includes as above (dim.html + .frame + caption-rail.html, or clip.html);
+  in the body they are capped at 60rem.
+- No code markup (fenced blocks or backticks): it is not in the design system and renders in the
+  browser's monospace (a block only scrolls by itself). Name a command or file in plain text.
 {%- endcomment -%}
 {%- case page.kind -%}
   {%- when "bench" -%}{%- assign e_kind = "Bench result" -%}
@@ -15,11 +26,11 @@ then the body (What we tested · Conditions · What we measured · What did not 
   {%- else -%}{%- assign e_kind = page.kind -%}
 {%- endcase -%}
 <article class="entry" aria-labelledby="entry-h">
-  <header class="band entry-head">
+  <header class="band page-head entry-head">
     <div class="wrap">
       <a class="entry-back mono" href="{{ '/updates/' | relative_url }}">← All updates</a>
       <h1 id="entry-h">{{ page.title }}</h1>
-      <dl class="entry-facts">
+      <dl class="facts">
         <div><dt>Date</dt><dd>{% include entry-date.html entry=page %}</dd></div>
         <div><dt>Kind</dt><dd>{{ e_kind }}</dd></div>
         <div><dt>Evidence</dt><dd>{% include entry-badge.html entry=page %}</dd></div>
@@ -41,7 +52,7 @@ then the body (What we tested · Conditions · What we measured · What did not 
   </header>
 
   {%- if page.corrections and page.corrections.size > 0 %}
-  <section class="entry-sec" aria-labelledby="correction-h">
+  <section class="sec" aria-labelledby="correction-h">
     <div class="wrap">
       <aside class="correction">
         <h2 id="correction-h">Correction</h2>
@@ -55,12 +66,12 @@ then the body (What we tested · Conditions · What we measured · What did not 
   </section>
   {%- endif %}
 
-  <section class="entry-sec" id="summary" aria-labelledby="summary-h">
+  <section class="sec" id="summary" aria-labelledby="summary-h">
     <div class="wrap entry-summary">
-      <h2 id="summary-h" class="entry-label">Summary</h2>
+      <h2 id="summary-h" class="label">Summary</h2>
       <p class="lede">{{ page.summary }}</p>
       {%- if page.evidence == "simulation" %}
-      <p class="sim-credit">Simulation, not hardware. Built on the open-source mjlab framework, with BeyondMimic-style motion tracking.</p>
+      <p class="credit">Simulation, not hardware. Built on the open-source mjlab framework, with BeyondMimic-style motion tracking.</p>
       {%- endif %}
       {%- if page.clip %}
       {%- if page.numbers %}{% assign e_link = "#measured" %}{% else %}{% assign e_link = nil %}{% endif %}
@@ -74,7 +85,7 @@ then the body (What we tested · Conditions · What we measured · What did not 
       {%- elsif page.image %}
       {%- assign mslot = site.data.media[page.image.slot] %}
       <figure class="fig entry-media entry-figure">
-        <div class="fig-frame">
+        <div class="frame">
           {% include media-img.html slot=page.image.slot alt=page.image.alt sizes="(min-width: 40rem) 30rem, 100vw" %}
         </div>
         <figcaption>{% include caption-rail.html kind=mslot.kind text=mslot.rail %}</figcaption>
@@ -83,7 +94,7 @@ then the body (What we tested · Conditions · What we measured · What did not 
     </div>
   </section>
 
-  <div class="entry-body">
+  <div class="sec entry-body">
     <div class="wrap">
 {{ content }}
       <h2 id="links">Links</h2>

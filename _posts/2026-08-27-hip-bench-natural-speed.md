@@ -69,9 +69,9 @@ Video speed
 
 ## What we measured {#measured}
 
-<div class="table-wrap">
+<div class="table-frame table-wrap" tabindex="0" role="region" aria-labelledby="measured-cap">
 <table>
-<caption>rms tracking error per axis · Bench, free swing, no external load · <span class="tv">[TO VERIFY axis names]</span></caption>
+<caption id="measured-cap">rms tracking error per axis · Bench, free swing, no external load · <span class="tv">[TO VERIFY axis names]</span></caption>
 <thead>
 <tr><th scope="col">Run</th><th scope="col" class="num">Flexion, rms tracking error (°)</th><th scope="col" class="num">Abduction, rms tracking error (°)</th></tr>
 </thead>

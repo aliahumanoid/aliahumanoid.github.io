@@ -2,7 +2,7 @@
 One dated row for update lists; outputs the <li>. Put it inside <ol class="update-list">.
 Call: {% include update-row.html entry=post %}.
 Optional params: level = heading level (default 3) · compact="yes" for the home list
-(badge · date, title link, summary only).
+(badge · date, title link, summary only), drawn as an evidence card (.card) in an ol.row-list.
 {%- endcomment -%}
 {%- assign e = include.entry -%}
 {%- assign lvl = include.level | default: 3 -%}
@@ -12,12 +12,12 @@ Optional params: level = heading level (default 3) · compact="yes" for the home
 {%- when "joint-log" -%}{%- assign kind_label = "Joint Design Log" -%}
 {%- when "note" -%}{%- assign kind_label = "Technical note" -%}
 {%- endcase -%}
-<li class="update-row{% if include.compact == 'yes' %} compact{% endif %}">
+<li class="{% if include.compact == 'yes' %}card{% else %}update-row{% endif %}">
 {%- if include.compact == "yes" %}
-<p class="ur-meta">{% include entry-badge.html entry=e %} · {% include entry-date.html entry=e %}</p>
+<p class="card-meta">{% include entry-badge.html entry=e %} · {% include entry-date.html entry=e %}</p>
 {%- assign tl = e.title | slice: -1, 1 %}
-<h{{ lvl }} class="ur-title"><a href="{{ e.url | relative_url }}">{{ e.title }}{% unless tl == "." %}.{% endunless %}</a></h{{ lvl }}>
-<p class="ur-summary">{{ e.summary }}</p>
+<h{{ lvl }} class="card-title"><a href="{{ e.url | relative_url }}">{{ e.title }}{% unless tl == "." %}.{% endunless %}</a></h{{ lvl }}>
+<p class="card-text">{{ e.summary }}</p>
 {%- else %}
 <p class="ur-meta">{% include entry-badge.html entry=e %}{% if kind_label != "" %} <span class="ur-kind">{{ kind_label }}</span>{% endif %} {% include entry-date.html entry=e %}</p>
 <div class="ur-body">

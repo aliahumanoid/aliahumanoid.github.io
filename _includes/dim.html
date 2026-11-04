@@ -1,0 +1,5 @@
+{%- comment -%}
+Dimension line above a figure: tick, arrow, line, «FIG. n», line, arrow, tick, all drawn by site.css (.dim).
+Dashed inside a simulation panel, line-on-navy inside a band. Call: {% include dim.html n=1 %}
+{%- endcomment -%}
+<div class="dim" aria-hidden="true"><span>FIG. {{ include.n }}</span></div>

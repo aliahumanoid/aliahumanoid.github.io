@@ -9,7 +9,7 @@ The page writes the heading (e.g. «Joint Design Log #002: the knee · 26 Jan 20
 {%- endcomment -%}
 {%- assign yt_url = "https://www.youtube.com/watch?v=" | append: include.id -%}
 <div class="yt">
-<a class="yt-facade" href="{{ yt_url }}" data-yt="{{ include.id }}" data-title="{{ include.title | escape }}" aria-label="Play {{ include.label | default: include.title | escape }} from YouTube">
+<a class="yt-facade frame" href="{{ yt_url }}" data-yt="{{ include.id }}" data-title="{{ include.title | escape }}" aria-label="Play {{ include.label | default: include.title | escape }} from YouTube">
 {% include media-img.html slot=include.thumb alt=include.alt sizes="(min-width: 64rem) 25rem, 100vw" %}
 <span class="yt-play"><svg width="8" height="10" viewBox="0 0 8 10" aria-hidden="true" focusable="false"><path d="M0 0L8 5L0 10Z"/></svg>Play</span>
 </a>

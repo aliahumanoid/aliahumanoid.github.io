@@ -5,7 +5,7 @@ Params (optional): labelledby = id of the section heading; without it the table 
 {%- endcomment -%}
 {%- assign st = site.data.status -%}
 <div class="table-frame" tabindex="0" role="region" {% if include.labelledby %}aria-labelledby="{{ include.labelledby }}"{% else %}aria-label="Where things stand"{% endif %}>
-<table class="data-table status-table"{% if include.labelledby %} aria-labelledby="{{ include.labelledby }}"{% else %} aria-label="Where things stand"{% endif %}>
+<table class="status-table"{% if include.labelledby %} aria-labelledby="{{ include.labelledby }}"{% else %} aria-label="Where things stand"{% endif %}>
 <thead>
 <tr>
 <th scope="col">Part</th>
