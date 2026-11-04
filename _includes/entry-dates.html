@@ -2,7 +2,8 @@
 Machine-readable dates of an entry as calendar days (YYYY-MM-DD), for feed.xml, sitemap.xml and meta.html.
 Sets, for the caller: ed_pub = the entry's own day, only with date_precision day or none ("" otherwise: an
 entry dated to the month has no day to give); ed_upd = the latest of ed_pub, last_modified_at (the day the
-entry was written on the site) and its corrections' dates.
+entry was written on the site) and its corrections' dates. Those two are checked as written (YYYY-MM-DD),
+before any date filter: «Oct 2026» would otherwise become 2026-10-01, an invented day.
 The build stops on purpose for an unknown date_precision, a value that is not a calendar day, or an entry
 with no true day at all (month or year precision without last_modified_at).
 Call: {% include entry-dates.html entry=post %}
@@ -12,7 +13,7 @@ Call: {% include entry-dates.html entry=post %}
 {%- unless ed_prec == "day" or ed_prec == "month" or ed_prec == "year" -%}{% include ERROR-unknown-date_precision.html %}{%- endunless -%}
 {%- assign ed_pub = "" -%}
 {%- if ed_prec == "day" -%}{%- assign ed_pub = ed_e.date | date: "%Y-%m-%d" -%}{%- endif -%}
-{%- capture ed_days -%}{{ ed_pub }}|{% if ed_e.last_modified_at %}{{ ed_e.last_modified_at | date: "%Y-%m-%d" }}{% endif %}{% for ed_c in ed_e.corrections %}|{{ ed_c.date | date: "%Y-%m-%d" }}{% endfor %}{%- endcapture -%}
+{%- capture ed_days -%}{{ ed_pub }}|{% if ed_e.last_modified_at %}{{ ed_e.last_modified_at }}{% endif %}{% for ed_c in ed_e.corrections %}|{{ ed_c.date }}{% endfor %}{%- endcapture -%}
 {%- assign ed_upd = "" -%}
 {%- assign ed_list = ed_days | split: "|" -%}
 {%- for ed_d in ed_list -%}
