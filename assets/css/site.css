@@ -53,7 +53,7 @@ thead th,.entry-body dt{letter-spacing:.04em}
 .tb-link,.card-link,.ur-link,.yt-watch,.mono-link,.entry-back{align-self:flex-start}
 /* Vertical stacks and wrapping rows */
 .fig,.page-head .wrap,.sec>.wrap,.tb-cell,.hero-text,.card,.card-body,.ur-body,.shown-hw,.sim-list,.status-foot,.pair-updates,.pair-media,.jdl,.project-blocks,.project-blocks .block,.follow,.report,.yt,.notes,.note,.note-box,.entry-media,.prj-sec-body,.prj-licences{display:flex;flex-flow:column}
-.nav,.title-block,.tb-links,.sec-head,.facts,.prj-phases,figcaption,.update-row,.ur-meta,.sim-panel,.hero-grid,.cta,.meta-line,.jdl-grid,.project-grid,.follow-grid,.pills,.report-list>div,.st-defs>div,.st-figs,.st-limits,.entry-body dl,.entry-pager .wrap,.prj-toc ul,.prj-sec{display:flex;flex-wrap:wrap}
+.nav,.title-block,.tb-links,.sec-head,.facts,.prj-phases,figcaption,.update-row,.ur-meta,.sim-panel,.hero-grid,.cta,.meta-line,.project-grid,.follow-grid,.pills,.report-list>div,.st-defs>div,.st-figs,.st-limits,.entry-body dl,.entry-pager .wrap,.prj-toc ul,.prj-sec{display:flex;flex-wrap:wrap}
 /* Blue frame on a white sheet; rule under a row */
 .badge,.frame,.table-frame,.st-limits,.note-box,.pills a,.yt-play,.yt-frame{border:1px solid var(--blue);background:var(--sheet)}
 .sec,.entry-pager,.card,.update-row,.project-blocks .block,.report-list>div,.entry-body li,.prj-contact li,.entry-body dd,.prj-sec,.table-frame tbody tr{border-bottom:1px solid var(--rule)}
@@ -250,7 +250,7 @@ figcaption{align-items:baseline;justify-content:space-between;gap:4px 16px;borde
 .shown-hw{gap:10px}
 .pair-updates,.pair-media{flex:5 1 22rem;min-width:0;gap:20px}
 .pair-media{flex:7 1 30rem}
-.jdl-grid{gap:32px 24px}
+.jdl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:32px 24px}
 .jdl{flex:1 1 15rem;min-width:0;gap:8px}
 .jdl h3{font-size:17px;line-height:1.4}
 .project-grid,.follow-grid{align-items:flex-start;gap:32px 56px}

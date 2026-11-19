@@ -22,6 +22,12 @@ hip_poster_45:
   kind: hardware
   alt: "The right hip prototype on the bench: tendon pulley and thigh mount, still frame from the August 2026 clip."
   rail: *hip_aug_rail  # same clip, 4:5 crop: one rail for both
+hip_jl3_45:
+  w: 800
+  h: 1000
+  kind: hardware
+  alt: "Frame from Joint Design Log #003: the right hip prototype on the bench, hanging free from its frame, the thigh mount mid-swing."
+  rail: "Hip (right), 3 DOF, two tendon pairs and a direct-drive roll · Bench, hanging free · from Joint Design Log #003 · Nov 2026"
 knee_jl2_45:
   w: 800
   h: 1000

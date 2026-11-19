@@ -6,10 +6,12 @@ last_modified_at: 2026-11-03 # the day this entry was written on the site (feed 
 kind: bench
 evidence: hardware
 joints: ["Hip"]
-summary: "The two tendon axes and the roll run together. Our first runs; results with the next Joint Design Log."
-description: "The two tendon axes and the roll run together. Our first runs; results with the next Joint Design Log."
+summary: "The two tendon axes and the roll run together. Our first runs; results from later runs, on 31 October 2026, came with Joint Design Log #003."
+description: "The two tendon axes and the roll run together. Our first runs; results from later runs, on 31 October 2026, came with Joint Design Log #003."
 shown: hardware
 links:
+  - text: "Joint Design Log #003: the hip →"
+    url: "/updates/2026/11/joint-design-log-003-hip/"
   - text: "Repository README ↗"
     url: "https://github.com/aliahumanoid/alia-humanoid-core"
   - text: "Known safety limitations ↗"
@@ -47,7 +49,7 @@ Runs
 
 ## What we measured {#measured}
 
-- No numbers on this page yet. The results come with the next Joint Design Log.
+- We published no numbers from these first runs. Results from later runs, on 31 October 2026, came with [Joint Design Log #003]({% post_url 2026-11-09-joint-design-log-003-hip %}) in November 2026.
 - 3-DOF tracking on the bench was still in progress in October 2026.
 
 ## What did not work, limits {#limits}

@@ -78,8 +78,8 @@ parts:
     drive: "Two tendon pairs (4 motors) and one direct-drive roll motor"
     state: bench
     state_label: "On the bench."
-    detail: "Tendon axes validated; roll validated on a separate bench; our first runs of all three axes on one controller (Sep 2026)"
-    entry: ""
+    detail: "Tendon axes validated; roll validated on a separate bench; all three axes run together on one controller, hanging free · Joint Design Log #003, Nov 2026"
+    entry: "2026-11-09-joint-design-log-003-hip"
   - name: "Full right leg"
     dof: "6 (2 + 1 + 3)"
     drive: "The joints above, mounted together"
@@ -96,7 +96,7 @@ parts:
     entry: ""
 
 # Printed after <strong>Next, in order, no dates:</strong> on Home and Status (a list would be joined with "; ").
-next_in_order: "results of the three hip axes together, with the next Joint Design Log; then the hip mounted into the full right leg."
+next_in_order: "the full right leg, hip, knee and ankle mounted together; then the left side."
 
 # Short licence line: under the status table on Home, at the foot of Status. No default: it prints as written
 # (the footer uses licences.yml footer_line).
