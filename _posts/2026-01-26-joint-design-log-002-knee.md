@@ -20,6 +20,7 @@ links:
 corrections: []
 backfilled: true
 section: updates
+entry_page: true
 sheet: Update entry
 card_order: 4
 card:
@@ -57,7 +58,7 @@ Calibration
 : Zero position stored in flash, kept across power cycles
 
 Setup
-: <span class="tv">[TO VERIFY: bench setup and load in the motion test]</span>
+: Bench motion test, hanging free, as shown in the video; the load is not stated in the public record
 {: .conditions}
 
 ## What we measured {#measured}

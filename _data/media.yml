@@ -15,7 +15,7 @@ hip_poster_169:
   h: 608
   kind: hardware
   alt: "The right hip prototype on the bench: close-up of the tendon pulley and the thigh mount."
-  rail: &hip_aug_rail 'Right hip, two tendon-driven axes · Bench, free swing, no external load · <span class="tv">[speed TO VERIFY]</span> · Aug 2026'
+  rail: &hip_aug_rail 'Right hip, two tendon-driven axes · Bench, free swing, no external load · full speed, one cycle every 1.1 s · Aug 2026'
 hip_poster_45:
   w: 888
   h: 1110

@@ -3,8 +3,9 @@ Title, description and share metadata, in place of jekyll-seo-tag: an entry date
 never gets an invented day. Entry dates come from _includes/entry-dates.html, as calendar days:
 article:published_time and datePublished only with date_precision day; article:modified_time and
 dateModified when a later true day exists (written on the site, a correction).
-Card image: page.image.share, else page.image.path, else the site default (site.image).
-The structured data names an image only when the page has its own.
+Card image (og/twitter): page.image.share, a 1200×630 JPEG (image.share_w / share_h override; image.share_alt describes it), else the site default
+(site.image with its w/h). An entry's 4:5 WebP is never a card image: it crops badly on the share services.
+The structured data names an image only when the page has its own (image.share, else image.path).
 {%- endcomment -%}
 {%- assign m_is_home = false -%}{%- if page.url == "/" -%}{%- assign m_is_home = true -%}{%- endif -%}
 {%- assign m_is_post = false -%}{%- if page.collection == "posts" -%}{%- assign m_is_post = true -%}{%- endif -%}
@@ -12,8 +13,8 @@ The structured data names an image only when the page has its own.
 {%- assign m_desc = page.description | default: page.summary | default: site.description | strip_html | normalize_whitespace -%}
 {%- assign m_url = page.url | replace: "/index.html", "/" | absolute_url -%}
 {%- assign m_own_img = page.image.share | default: page.image.path -%}
-{%- if m_own_img -%}{%- assign m_img = m_own_img | absolute_url -%}{%- assign m_img_alt = page.image.alt -%}
-{%- else -%}{%- assign m_img = site.image.path | absolute_url -%}{%- assign m_img_alt = site.image.alt -%}{%- endif -%}
+{%- if page.image.share -%}{%- assign m_img = page.image.share | absolute_url -%}{%- assign m_img_alt = page.image.share_alt | default: page.image.alt -%}{%- assign m_img_w = page.image.share_w | default: 1200 -%}{%- assign m_img_h = page.image.share_h | default: 630 -%}
+{%- else -%}{%- assign m_img = site.image.path | absolute_url -%}{%- assign m_img_alt = site.image.alt -%}{%- assign m_img_w = site.image.w -%}{%- assign m_img_h = site.image.h -%}{%- endif -%}
 {%- if m_is_post -%}{%- include entry-dates.html entry=page -%}{%- endif %}
 <title>{% if m_is_home %}{{ site.title | escape }}{% else %}{{ page.title | append: " — " | append: site.title_short | escape }}{% endif %}</title>
 <meta name="description" content="{{ m_desc | escape }}">
@@ -26,6 +27,10 @@ The structured data names an image only when the page has its own.
 <meta property="og:description" content="{{ m_desc | escape }}">
 <meta property="og:url" content="{{ m_url }}">
 <meta property="og:image" content="{{ m_img }}">
+{%- if m_img_w and m_img_h %}
+<meta property="og:image:width" content="{{ m_img_w }}">
+<meta property="og:image:height" content="{{ m_img_h }}">
+{%- endif %}
 {%- if m_img_alt %}
 <meta property="og:image:alt" content="{{ m_img_alt | escape }}">
 {%- endif %}
@@ -56,7 +61,7 @@ The structured data names an image only when the page has its own.
   "dateModified": {{ ed_upd | jsonify }},
   {%- endif %}
   {%- if m_own_img %}
-  "image": {{ m_img | jsonify }},
+  "image": {{ m_own_img | absolute_url | jsonify }},
   {%- endif %}
   "author": { "@type": "Organization", "name": {{ site.title | jsonify }}, "url": {{ '/' | absolute_url | jsonify }} },
   {%- elsif m_is_home %}

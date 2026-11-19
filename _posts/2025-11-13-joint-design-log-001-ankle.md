@@ -20,6 +20,7 @@ links:
 corrections: []
 backfilled: true
 section: updates
+entry_page: true
 sheet: Update entry
 card_order: 5
 card:
@@ -63,14 +64,14 @@ Size
 : 60 mm ankle diameter, 110–120 mm calf diameter, design envelope
 
 Setup
-: <span class="tv">[TO VERIFY: bench setup and load in the motion test]</span>
+: Bench motion test, as shown in the README of that time; the load is not stated in the public record
 {: .conditions}
 
 ## What we measured {#measured}
 
 <div class="table-frame table-wrap" tabindex="0" role="region" aria-labelledby="measured-cap">
 <table>
-<caption id="measured-cap">Range of motion per axis, as specified with the log · right ankle prototype · November 2025 · <span class="tv">[TO VERIFY: range reached under control on the bench at that date]</span></caption>
+<caption id="measured-cap">Range of motion per axis, as specified with the log (design ranges, not measured on the bench) · right ankle prototype · November 2025</caption>
 <thead>
 <tr><th scope="col">Axis</th><th scope="col" class="num">Specified range (°)</th></tr>
 </thead>

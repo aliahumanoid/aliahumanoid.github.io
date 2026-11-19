@@ -58,14 +58,14 @@ parts:
     state: validated
     state_label: "Validated on the bench"
     detail: "single-controller baseline · Joint Design Log #001, Nov 2025"
-    entry: ""
+    entry: "2025-11-13-joint-design-log-001-ankle"
   - name: "Knee (right)"
     dof: "1"
     drive: "One antagonistic tendon pair, 2 motors"
     state: validated
     state_label: "Validated on the bench"
     detail: "single-controller baseline · Joint Design Log #002, Jan 2026"
-    entry: ""
+    entry: "2026-01-26-joint-design-log-002-knee"
   - name: "Knee and ankle together"
     dof: "3"
     drive: "Coordinated from one onboard computer"
@@ -93,7 +93,7 @@ parts:
     state: simulation
     state_label: "Simulation only."
     detail: "Not on hardware yet"
-    entry: ""
+    entry: "2026-06-04-walking-gait-12-dof-legs"
 
 # Printed after <strong>Next, in order, no dates:</strong> on Home and Status (a list would be joined with "; ").
 next_in_order: "the full right leg, hip, knee and ankle mounted together; then the left side."

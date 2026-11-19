@@ -21,6 +21,8 @@ logo: /assets/logo.png
 # Old OG image URL, kept as the default card until a real-image crop replaces it
 image:
   path: /assets/human-scale-overlay-lateral.png
+  w: 3840
+  h: 2054
   alt: "CAD render, side view: the lower leg drawn inside a human outline."
 
 markdown: kramdown

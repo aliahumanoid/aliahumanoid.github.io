@@ -12,6 +12,8 @@ shown: hardware
 image:
   slot: hip_jl3_45
   path: /assets/media/hip_jl3_45-800.webp
+  share: /assets/media/hip_jl3-share.jpg
+  share_alt: "Thumbnail of Joint Design Log #003: the right hip prototype hanging from its bench frame, with the title Hip · 3 DOF."
   alt: "The right hip prototype on the bench, hanging free from its frame with the thigh mount mid-swing: still frame from Joint Design Log #003."
 youtube: "a9sh70xy4z0"
 links:
@@ -32,6 +34,7 @@ links:
 corrections: []
 backfilled: true
 section: updates
+entry_page: true
 sheet: Update entry
 card_order: 0
 card:
@@ -94,7 +97,7 @@ Setup
 </table>
 </div>
 
-The log does not report abduction at half speed. At full speed the roll was held still. The roll error is read inside the motor, not at the joint. <span class="tv">[TO VERIFY: public source for the roll sensor on the three-axis hip]</span>
+The log does not report abduction at half speed. At full speed the roll was held still. The roll angle comes from the motor's own encoder, not from a sensor at the joint.
 {: .table-note}
 
 - At the end of a replayed walk, with the hip hanging free on the bench, the tendon pairs held position for 10 minutes.

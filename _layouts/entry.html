@@ -38,9 +38,14 @@ Body authoring rules (assets/css/site.css styles only these forms):
         <div><dt>Joint</dt><dd>{{ page.joints | join: ", " }}</dd></div>
         {%- endif %}
       </dl>
-      {%- if page.clip or page.backfilled %}
+      {%- assign e_clip_mp4 = nil -%}
+      {%- if page.clip.slot -%}
+        {%- assign e_clip_path = '/assets/media/' | append: page.clip.slot | append: '.mp4' -%}
+        {%- assign e_clip_mp4 = site.static_files | where: "path", e_clip_path | first -%}
+      {%- endif %}
+      {%- if e_clip_mp4 or page.backfilled %}
       <div class="entry-notes mono">
-        {%- if page.clip %}
+        {%- if e_clip_mp4 %}
         <p>Video at 1x speed unless noted.</p>
         {%- endif %}
         {%- if page.backfilled %}

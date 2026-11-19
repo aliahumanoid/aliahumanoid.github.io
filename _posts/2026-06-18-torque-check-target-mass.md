@@ -18,6 +18,7 @@ links:
 corrections: []
 backfilled: true
 section: updates
+entry_page: true
 sheet: Update entry
 card_order: 2
 card:

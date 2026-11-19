@@ -25,6 +25,7 @@ links:
 corrections: []
 backfilled: true
 section: updates
+entry_page: true
 sheet: Update entry
 card_order: 1
 card:
@@ -67,7 +68,7 @@ Output
 - An observation-parity check between the training and the inference environments.
 - On 16 June 2026, a side-by-side video: a policy trained with a hand-crafted reward next to one that imitates one reference motion. A qualitative comparison, with no metric.
 
-<span class="tv">[TO VERIFY: gait metrics for this result; the June knee and foot-clearance figures are not reused]</span>
+We publish no gait metrics for this result.
 
 ## What did not work, limits {#limits}
 

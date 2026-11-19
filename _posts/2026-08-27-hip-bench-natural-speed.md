@@ -1,5 +1,5 @@
 ---
-title: "Hip, two tendon axes at natural walking speed"
+title: "Hip, two tendon axes at full speed"
 date: 2026-08-27
 date_precision: day
 kind: bench
@@ -12,14 +12,16 @@ numbers:
   - "6.0° / 2.0° rms uncorrected"
 conditions: "Bench, free swing, no external load"
 shown: hardware
-speed: '<span class="tv">[speed TO VERIFY]</span>'
+speed: 'full speed, one cycle every 1.1 s'
 image:
   slot: hip_poster_45
   path: /assets/media/hip_poster_45-800.webp
+  share: /assets/media/hip_poster_169-share.jpg
+  share_alt: "The right hip prototype on the bench: close-up of the tendon pulley and the thigh mount."
   alt: "The right hip prototype on the bench: tendon pulley and thigh mount, still frame from the August 2026 clip."
 clip:
   slot: hip_poster_169
-  describe: 'What you see: the right hip on the bench, its two tendon-driven axes moving through the synthetic gait-like cycle, free swing with no external load, <span class="tv">[speed TO VERIFY]</span>.'
+  describe: 'What you see: the right hip on the bench, its two tendon-driven axes moving through the synthetic gait-like cycle, free swing with no external load, at full speed, one cycle every 1.1 s.'
 youtube:
 links:
   - text: "Repository README ↗"
@@ -41,7 +43,7 @@ entry_page: true
 
 Flexion and abduction of the right hip, its two tendon-driven axes, driven together by a synthetic gait-like reference: two sines in quadrature with a 1.1 s cycle.
 
-One run without correction. One run of 27 cycles with one learned feed-forward correction from a previous run. <span class="tv">[TO VERIFY run count]</span>
+At full speed: a run without correction, then runs with one learned feed-forward correction from a previous run. The table gives the uncorrected run and the corrected run of 27 cycles.
 
 ## Conditions {#conditions}
 
@@ -55,7 +57,7 @@ Reference
 : Synthetic gait-like reference: flexion and abduction sines in quadrature
 
 Cycle
-: 1.1 s, natural walking speed
+: 1.1 s, full speed
 
 Correction
 : Uncorrected run: none. Corrected run: one learned feed-forward correction from a previous run
@@ -64,14 +66,14 @@ Repeatability
 : Repeatable run to run
 
 Video speed
-: <span class="tv">[speed TO VERIFY]</span>
+: Full speed, one cycle every 1.1 s
 {: .conditions}
 
 ## What we measured {#measured}
 
 <div class="table-frame table-wrap" tabindex="0" role="region" aria-labelledby="measured-cap">
 <table>
-<caption id="measured-cap">rms tracking error per axis · Bench, free swing, no external load · <span class="tv">[TO VERIFY axis names]</span></caption>
+<caption id="measured-cap">rms tracking error per axis · Bench, free swing, no external load</caption>
 <thead>
 <tr><th scope="col">Run</th><th scope="col" class="num">Flexion, rms tracking error (°)</th><th scope="col" class="num">Abduction, rms tracking error (°)</th></tr>
 </thead>
