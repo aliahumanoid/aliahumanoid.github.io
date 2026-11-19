@@ -5,8 +5,8 @@ date_precision: day
 kind: joint-log
 evidence: hardware
 joints: ["Ankle"]
-summary: "Ankle, 2 DOF. −50° to +25° plantar/dorsiflexion, ±25° inversion/eversion; single-controller baseline."
-description: "Ankle, 2 DOF. −50° to +25° plantar/dorsiflexion, ±25° inversion/eversion; single-controller baseline."
+summary: "Ankle, 2 DOF. Design range −50° to +25° plantar/dorsiflexion, ±25° inversion/eversion; single-controller baseline."
+description: "Ankle, 2 DOF. Design range −50° to +25° plantar/dorsiflexion, ±25° inversion/eversion; single-controller baseline."
 conditions: "single-controller baseline"
 shown: hardware
 image:
@@ -25,7 +25,7 @@ sheet: Update entry
 card_order: 5
 card:
   title: "Ankle, 2 DOF."
-  summary: "−50° to +25° plantar/dorsiflexion, ±25° inversion/eversion; single-controller baseline. Control loop bench-validated to 625 Hz (July 2026 release). Joint Design Log #001, Nov 2025."
+  summary: "Design range −50° to +25° plantar/dorsiflexion, ±25° inversion/eversion; single-controller baseline. Control loop bench-validated to 625 Hz (July 2026 release). Joint Design Log #001, Nov 2025."
   show_date: false
 ---
 ## What we tested {#tested}

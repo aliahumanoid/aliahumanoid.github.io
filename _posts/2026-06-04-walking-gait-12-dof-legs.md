@@ -68,8 +68,6 @@ Output
 - An observation-parity check between the training and the inference environments.
 - On 16 June 2026, a side-by-side video: a policy trained with a hand-crafted reward next to one that imitates one reference motion. A qualitative comparison, with no metric.
 
-We publish no gait metrics for this result.
-
 ## What did not work, limits {#limits}
 
 - Simulation only: this is not hardware walking.

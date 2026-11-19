@@ -53,7 +53,7 @@ On the bench, with the hip hanging free, we ran two motions:
 - One cycle of our simulated walk, the hip's part of it, replayed on all three axes at half speed: 10 cycles in a row. The walk was learned in simulation in June 2026 by imitating a reference gait.
 - A simpler, synthetic gait-like cycle at full speed, one cycle every 1.1 seconds, on the two tendon axes, with the roll held still: 27 cycles in a row.
 
-The video also covers the kinematics and layout, the hybrid actuation and the control architecture. Before this log: the two tendon axes at full speed in [August 2026]({% post_url 2026-08-27-hip-bench-natural-speed %}), and our [first three-axis runs]({% post_url 2026-09-01-hip-three-axes-one-controller %}) in September 2026.
+The video also covers the kinematics and layout, the hybrid actuation and the control architecture. Before this log: the two tendon axes at full speed in [August 2026]({% post_url 2026-08-27-hip-bench-full-speed %}), and our [first three-axis runs]({% post_url 2026-09-01-hip-three-axes-one-controller %}) in September 2026.
 
 ## Conditions {#conditions}
 

@@ -64,9 +64,6 @@ Correction
 
 Repeatability
 : Repeatable run to run
-
-Video speed
-: Full speed, one cycle every 1.1 s
 {: .conditions}
 
 ## What we measured {#measured}

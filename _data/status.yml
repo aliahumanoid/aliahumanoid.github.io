@@ -24,7 +24,7 @@ phase_line: "We validate one joint at a time on the bench before we put them tog
 
 # Home hero: post filename without extension (_posts/<hero_entry>.md). The hero figure is that entry's
 # clip.slot (else image.slot), with alt, size, kind and rail from _data/media.yml; «Numbers →» goes to the entry.
-hero_entry: "2026-08-27-hip-bench-natural-speed"
+hero_entry: "2026-08-27-hip-bench-full-speed"
 
 # State definitions, printed in this order on Status. The symbol is shape, never colour alone; it is
 # aria-hidden next to the text. The parts table, the proof line and the «Not shown yet» marks (key not-shown)
@@ -57,21 +57,21 @@ parts:
     drive: "Two antagonistic tendon pairs, 4 motors"
     state: validated
     state_label: "Validated on the bench"
-    detail: "single-controller baseline · Joint Design Log #001, Nov 2025"
+    detail: "single-controller baseline (April 2026) · Joint Design Log #001, Nov 2025"
     entry: "2025-11-13-joint-design-log-001-ankle"
   - name: "Knee (right)"
     dof: "1"
     drive: "One antagonistic tendon pair, 2 motors"
     state: validated
     state_label: "Validated on the bench"
-    detail: "single-controller baseline · Joint Design Log #002, Jan 2026"
+    detail: "single-controller baseline (April 2026) · Joint Design Log #002, Jan 2026"
     entry: "2026-01-26-joint-design-log-002-knee"
   - name: "Knee and ankle together"
     dof: "3"
     drive: "Coordinated from one onboard computer"
     state: validated
     state_label: "Validated on the bench"
-    detail: ""
+    detail: "extended recovery cases still open"
     entry: ""
   - name: "Hip (right)"
     dof: "3"

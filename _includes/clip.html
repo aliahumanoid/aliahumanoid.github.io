@@ -5,7 +5,8 @@ Call: {% include clip.html slot="..." describe="..." %} (a slot that is not in m
 Optional params: alt (poster alt; defaults to the slot's alt) · kind / rail (caption-rail kind and text;
 default from _data/media.yml) · fig = figure number for the «FIG. n» line · link + link_text
 (a link after the rail, e.g. link="#measured", default text «Numbers →») · eager="yes" above the fold.
-describe may start with «What you see:»; otherwise the include adds it.
+describe may start with «What you see:»; otherwise the include adds it. It prints only over a real clip (the mp4 exists),
+not over the poster still.
 {%- endcomment -%}
 {%- assign clip_m = site.data.media[include.slot] -%}
 {%- unless clip_m -%}{% include ERROR-media-slot-not-in-media.yml.html %}{%- endunless -%}
@@ -32,7 +33,7 @@ describe may start with «What you see:»; otherwise the include adds it.
 {%- if include.link %}
 <a class="rail-link" href="{{ include.link }}">{{ include.link_text | default: "Numbers →" }}</a>
 {%- endif %}
-{%- if include.describe %}
+{%- if include.describe and clip_mp4 %}
 <span class="rail-describe">{% unless clip_d0 == "What you see:" %}What you see: {% endunless %}{{ include.describe }}</span>
 {%- endif %}
 </figcaption>
