@@ -24,7 +24,9 @@ phase_line: "We validate one joint at a time on the bench before we put them tog
 
 # Home hero: post filename without extension (_posts/<hero_entry>.md). The hero figure is that entry's
 # clip.slot (else image.slot), with alt, size, kind and rail from _data/media.yml; «Numbers →» goes to the entry.
-hero_entry: "2026-08-27-hip-bench-full-speed"
+hero_entry: "2026-06-04-walking-gait-12-dof-legs"
+# Optional: the hero figure's slot when it is not the entry's own (a clip plays when /assets/media/<slot>.mp4 exists).
+hero_slot: "sim_walk_hero"
 
 # State definitions, printed in this order on Status. The symbol is shape, never colour alone; it is
 # aria-hidden next to the text. The parts table, the proof line and the «Not shown yet» marks (key not-shown)

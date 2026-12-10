@@ -41,6 +41,12 @@ ankle_still:
   kind: hardware
   alt: "Ankle prototype photographed on a cutting mat: the two-axis joint with its antagonistic tendons."
   rail: "Ankle (right), 2 DOF, antagonistic tendons · Prototype photo · Oct 2025"
+sim_walk_hero:
+  w: 1080
+  h: 1080
+  kind: simulation
+  alt: "Simulation: the 12-DOF legs walking on a grid floor, the camera slowly circling them; a SIMULATION label in the top-left corner."
+  rail: "12-DOF legs, walking gait · motion-tracking policy, mjlab · Jun 2026"
 sim_poster:
   w: 800
   h: 1000

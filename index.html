@@ -7,7 +7,7 @@ permalink: /
 ---
 {%- comment -%}
 Living claims come from _data/status.yml, figure captions and default alts from _data/media.yml; none is copied here.
-The hero is the entry named by status.hero_entry: its figure is that entry's clip.slot (else image.slot), and
+The hero is the entry named by status.hero_entry: its figure is status.hero_slot, else that entry's clip.slot (else image.slot), and
 «Numbers →» goes to the entry. The build stops when hero_entry is not set, names no post, or the post has no slot,
 and when not_shown is empty (the «Not shown yet:» sentence would print with nothing after it).
 The kicker («Phase 0») and the «Not shown yet» lead-in are page copy, not data: update them by hand.
@@ -19,7 +19,7 @@ The kicker («Phase 0») and the «Not shown yet» lead-in are page copy, not da
 {%- assign hero_file = "/" | append: s.hero_entry | append: "." -%}
 {%- assign hero = site.posts | where_exp: "hero_p", "hero_p.path contains hero_file" | first -%}
 {%- unless hero -%}{% include ERROR-status-hero_entry-names-no-post.html %}{%- endunless -%}
-{%- assign hero_slot = hero.clip.slot | default: hero.image.slot -%}
+{%- assign hero_slot = s.hero_slot | default: hero.clip.slot | default: hero.image.slot -%}
 {%- unless hero_slot -%}{% include ERROR-status-hero_entry-has-no-clip-or-image-slot.html %}{%- endunless -%}
 {%- assign hero_url = hero.url | relative_url -%}
 <div class="home">
@@ -44,8 +44,18 @@ The kicker («Phase 0») and the «Not shown yet» lead-in are page copy, not da
     </div>
     <figure class="fig hero-fig">
       {% include dim.html n=1 %}
-      <div class="frame">
+      {%- assign hero_m = site.data.media[hero_slot] -%}
+      {%- unless hero_m -%}{% include ERROR-media-slot-not-in-media.yml.html %}{%- endunless -%}
+      {%- assign hero_mp4_path = '/assets/media/' | append: hero_slot | append: '.mp4' -%}
+      {%- assign hero_mp4 = site.static_files | where: "path", hero_mp4_path | first %}
+      <div class="frame{% if hero_m.kind == 'simulation' %} frame-sim{% endif %}">
+        {%- if hero_mp4 %}
+        <video data-loop controls muted playsinline preload="none" width="{{ hero_m.w }}" height="{{ hero_m.h }}" poster="{{ '/assets/media/' | append: hero_slot | append: '-800.webp' | relative_url }}" aria-label="{{ hero_m.alt | escape }}">
+          <source src="{{ hero_mp4_path | relative_url }}" type="video/mp4">
+        </video>
+        {%- else %}
         {% include media-img.html slot=hero_slot eager="yes" %}
+        {%- endif %}
       </div>
       <figcaption>{% include caption-rail.html slot=hero_slot link=hero_url %}</figcaption>
     </figure>
