@@ -4,8 +4,8 @@ date: 2026-06-24
 date_precision: day
 kind: simulation
 evidence: simulation
-summary: "0.4 m/s shoves with motors capped at their real torque limits; at the ceiling about 2 % of the time at worst."
-description: "Simulation, not hardware. 0.4 m/s shoves with motors capped at their real torque limits; at the ceiling about 2 % of the time at worst."
+summary: "0.4 m/s shoves with motors capped at the torque limits chosen at design time; at the ceiling about 2 % of the time at worst."
+description: "Simulation, not hardware. 0.4 m/s shoves with motors capped at the torque limits chosen at design time; at the ceiling about 2 % of the time at worst."
 shown: simulation
 links:
   - text: "X thread ↗"
@@ -25,9 +25,9 @@ card:
 ---
 ## What we tested {#tested}
 
-Whether the walking policy takes shoves and stays up with every motor capped at its torque limit, in simulation.
+Whether the walking policy takes shoves and stays up with every motor capped at the torque limit chosen at design time, in simulation.
 
-We loaded the robot to its full 25 kg (legs plus upper-body mass), capped every motor at its torque limit and made the legs collide with each other instead of passing through. Then we retrained it.
+We loaded the robot to its full 25 kg (legs plus upper-body mass), capped every motor at the torque limit chosen at design time and made the legs collide with each other instead of passing through. Then we retrained it.
 
 The style still comes from motion tracking of one reference walk. Staying inside the limits comes from the caps and the retrain, not from a style reward.
 
@@ -40,7 +40,7 @@ Mass
 : 25 kg, legs plus upper-body mass
 
 Motors
-: Every motor capped at its torque limit; policy retrained with the caps
+: Every motor capped at the torque limit chosen at design time; policy retrained with the caps
 
 Legs
 : Collide with each other instead of passing through

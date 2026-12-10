@@ -4,8 +4,8 @@ date: 2026-06-18
 date_precision: day
 kind: simulation
 evidence: simulation
-summary: "25 kg, about 0.63 m/s: every right-leg joint stays inside its motor limit except the hip roll, which rides its limit. Cost of transport about 0.34."
-description: "Simulation, not hardware. 25 kg, about 0.63 m/s: every right-leg joint stays inside its motor limit except the hip roll, which rides its limit. Cost of transport about 0.34."
+summary: "25 kg, about 0.63 m/s: every right-leg joint stays inside the motor limits chosen at design time except the hip roll, which rides its limit. Cost of transport about 0.34."
+description: "Simulation, not hardware. 25 kg, about 0.63 m/s: every right-leg joint stays inside the motor limits chosen at design time except the hip roll, which rides its limit. Cost of transport about 0.34."
 conditions: "25 kg, about 0.63 m/s"
 shown: simulation
 links:
@@ -64,13 +64,13 @@ Framework
 </thead>
 <tbody>
 <tr><th scope="row">Hip roll torque (axial rotation, direct-drive, limit 7 N·m)</th><td>Rides its limit right after the foot loads</td></tr>
-<tr><th scope="row">Torque of every other right-leg joint</th><td>Inside its motor limit; keeps margin</td></tr>
+<tr><th scope="row">Torque of every other right-leg joint</th><td>Inside its design-time motor limit; keeps margin</td></tr>
 <tr><th scope="row">Cost of transport</th><td class="num">about 0.34</td></tr>
 </tbody>
 </table>
 </div>
 
-The simulation's force limits sat above the real motors: the table compares the torque the gait demands with the motor limits.
+The simulation's force limits sat above the real motors: the table compares the torque the gait demands with the motor limits chosen at design time.
 {: .table-note}
 
 ## What did not work, limits {#limits}
