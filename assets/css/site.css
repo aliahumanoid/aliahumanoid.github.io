@@ -150,6 +150,8 @@ figcaption{align-items:baseline;justify-content:space-between;gap:4px 16px;borde
 .band figcaption{border-top-color:var(--line-navy);color:var(--line-navy)}
 .rail{flex:1 1 18rem;min-width:0}
 .rail-link{flex:none}
+.clip-toggle{background:none;border:0;padding:0 0 0 12px;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.clip-toggle[hidden]{display:none}
 .rail-describe{flex:1 1 100%;min-width:0;font:15px/1.55 var(--sans);color:var(--muted)}
 
 /* Tables scroll inside their frame, never the page; .table-wrap = table in an entry body */

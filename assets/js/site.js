@@ -42,6 +42,18 @@ document.addEventListener('click', function (e) {
     });
   }, { threshold: 0.5 });
   clips.forEach(function (v) {
+    // The hero loop: no native controls (their overlay greys the clip at start); a Pause/Play button instead.
+    var b = v.id && document.querySelector('[data-video="' + v.id + '"]');
+    if (b) {
+      v.controls = false;
+      b.hidden = false;
+      var sync = function () { b.textContent = v.paused ? 'Play' : 'Pause'; };
+      v.addEventListener('play', sync);
+      v.addEventListener('pause', sync);
+      b.addEventListener('click', function () {
+        if (v.paused) { delete v.dataset.userPaused; v.play().catch(function () {}); } else v.pause();
+      });
+    }
     v.muted = true;
     v.loop = true;
     v.playsInline = true;
