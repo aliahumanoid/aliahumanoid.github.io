@@ -62,13 +62,12 @@ Framework
 
 <div class="table-frame table-wrap" tabindex="0" role="region" aria-labelledby="measured-cap">
 <table>
-<caption id="measured-cap">Right-leg joint torque and speed against each motor’s limits · Simulation, 25 kg, every motor capped, 0.4 m/s shoves unless noted</caption>
+<caption id="measured-cap">Right-leg joint torque and speed against each motor’s limits chosen at design time · Simulation, 25 kg, every motor capped, 0.4 m/s shoves unless noted</caption>
 <thead>
 <tr><th scope="col">Quantity</th><th scope="col">Result</th></tr>
 </thead>
 <tbody>
 <tr><th scope="row">Torque at the limit during recovery from a shove, worst joint</th><td>About 2 % of the time; never staying there</td></tr>
-<tr><th scope="row">Torque in nominal walking, without shoves</th><td><span class="tv">[TO VERIFY: nominal-walking torque margin against the caps]</span></td></tr>
 <tr><th scope="row">Ankle joint speed</th><td>A few brief spikes above rated speed, in unloaded swing</td></tr>
 </tbody>
 </table>

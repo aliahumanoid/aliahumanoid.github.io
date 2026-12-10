@@ -16,8 +16,8 @@ rows:
     licence: "CC BY-NC-ND 4.0 today. Published path: CC BY-NC-SA 4.0 with STEP files, then CC BY-SA 4.0 with CAD sources. Each step validation-gated, no fixed date"
     practice: "Print and study now; no commercial use or derivatives yet"
   - layer: "Electronics board files"
-    licence: '<span class="tv">[DECISION: scope sentence, publication review §5 item 4]</span>'
-    practice: '<span class="tv">[after the decision]</span>'
+    licence: "CC BY-NC-ND 4.0, as the repository states today"
+    practice: "Make and study now; no commercial use or derivatives yet"
   - layer: "Technical notes"
     licence: "Published as prior art"
     practice: "The methods stay free for everyone to use"

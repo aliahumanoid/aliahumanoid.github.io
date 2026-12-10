@@ -46,7 +46,7 @@ Actuation
 : Four motors in two antagonistic pairs, pulling tendons
 
 Transmission
-: A planetary gearbox on each motor, then a tendon pulley stage <span class="tv">[TO VERIFY: as-built reduction ratio]</span>
+: A planetary gearbox on each motor, then a tendon pulley stage
 
 Sensing
 : Magnetic encoders measuring the joint angles, read through a separate encoder board at that time
