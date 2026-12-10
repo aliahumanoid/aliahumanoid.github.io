@@ -22,12 +22,17 @@ document.addEventListener('click', function (e) {
 });
 
 // Clips ship with native controls and no autoplay. Here a loop plays only while on screen,
-// never under reduced motion or Save-Data, never on phones, and stays paused once the viewer pauses it.
+// never under reduced motion or Save-Data, and stays paused once the viewer pauses it. On phones
+// only a clip marked data-loop="always" (the Home hero) plays by itself.
 (function () {
-  var clips = document.querySelectorAll('video[data-loop]');
-  if (!clips.length || !('IntersectionObserver' in window)) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 40rem)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (navigator.connection && navigator.connection.saveData) return;
+  var phone = window.matchMedia('(max-width: 40rem)').matches;
+  var clips = Array.prototype.filter.call(document.querySelectorAll('video[data-loop]'), function (v) {
+    return !phone || v.getAttribute('data-loop') === 'always';
+  });
+  if (!clips.length) return;
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
       var v = en.target;

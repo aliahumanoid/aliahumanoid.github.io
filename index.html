@@ -50,7 +50,7 @@ The kicker («Phase 0») and the «Not shown yet» lead-in are page copy, not da
       {%- assign hero_mp4 = site.static_files | where: "path", hero_mp4_path | first %}
       <div class="frame{% if hero_m.kind == 'simulation' %} frame-sim{% endif %}">
         {%- if hero_mp4 %}
-        <video data-loop controls muted playsinline preload="none" width="{{ hero_m.w }}" height="{{ hero_m.h }}" poster="{{ '/assets/media/' | append: hero_slot | append: '-800.webp' | relative_url }}" aria-label="{{ hero_m.alt | escape }}">
+        <video data-loop="always" controls muted playsinline preload="none" width="{{ hero_m.w }}" height="{{ hero_m.h }}" poster="{{ '/assets/media/' | append: hero_slot | append: '-800.webp' | relative_url }}" aria-label="{{ hero_m.alt | escape }}">
           <source src="{{ hero_mp4_path | relative_url }}" type="video/mp4">
         </video>
         {%- else %}
