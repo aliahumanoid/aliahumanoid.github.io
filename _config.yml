@@ -25,7 +25,7 @@ image:
   path: /assets/media/design_sheet-share.jpg
   w: 1200
   h: 630
-  alt: "Line drawing of the design model of both legs: lateral, front and three-quarter views, a hip detail, and the Alia logo in the title block."
+  alt: "Line drawing of the design model of both legs inside a see-through mesh of the human legs it started from: lateral, front and three-quarter views, a hip detail, and the Alia logo in the title block."
 
 markdown: kramdown
 permalink: /updates/:year/:month/:title/

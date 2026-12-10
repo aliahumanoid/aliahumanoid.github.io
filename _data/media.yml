@@ -63,5 +63,5 @@ design_sheet:
   w: 1600
   h: 880
   kind: cad
-  alt: "Line drawing of both legs from the side, the front and three-quarters, with a close-up of the hip joint."
-  rail: 'Design model of both legs · hip 3 DOF, knee 1, ankle 2 · thigh 394 mm, shank 440 mm, hips 182 mm apart · design, not hardware'
+  alt: "Line drawing of both legs from the side, the front and three-quarters, inside a see-through mesh of the human legs the design started from, with a close-up of the hip joint."
+  rail: 'Design model of both legs inside the human leg model it started from (amber) · hip 3 DOF, knee 1, ankle 2 · thigh 394 mm, shank 440 mm, hips 182 mm apart · design, not hardware'
