@@ -11,7 +11,7 @@ links:
   - text: "Read the note →"
     url: "/notes/deterministic-boot-offset-reconstruction.html"
 corrections: []
-backfilled: true
+backfilled: "November 2026"
 section: updates
 entry_page: true
 sheet: Update entry

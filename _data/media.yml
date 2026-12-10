@@ -52,4 +52,4 @@ scale_render:
   h: 856
   kind: cad
   alt: "CAD render, side view: the lower leg drawn inside a human outline."
-  rail: 'Lower leg inside a human outline · design, not hardware <span class="tv">[TO VERIFY outline provenance]</span>'
+  rail: 'Lower leg inside a human outline · design, not hardware'

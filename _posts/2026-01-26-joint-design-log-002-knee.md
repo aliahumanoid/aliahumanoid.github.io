@@ -18,7 +18,7 @@ links:
   - text: "Watch on YouTube ↗"
     url: "https://www.youtube.com/watch?v=4jU5Na2z-s8"
 corrections: []
-backfilled: true
+backfilled: "November 2026"
 section: updates
 entry_page: true
 sheet: Update entry

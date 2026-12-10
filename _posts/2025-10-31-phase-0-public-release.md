@@ -15,7 +15,7 @@ links:
   - text: "All updates →"
     url: "/updates/"
 corrections: []
-backfilled: true
+backfilled: "November 2026"
 section: updates
 sheet: Update entry
 ---

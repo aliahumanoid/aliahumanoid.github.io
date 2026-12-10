@@ -17,7 +17,7 @@
 # Home and Status print it through _includes/last-updated.html as <time datetime="2026-11-06">2026-11-06</time>.
 # Placeholder until the first check (any value containing YYYY): written with HTML entities so it renders as
 # <YYYY-MM-DD>, printed unescaped inside <span class="tv">. Anything else (e.g. "Nov 2026") stops the build.
-updated: "&lt;YYYY-MM-DD&gt;"
+updated: 2026-12-10
 
 phase: "Phase 0: public lower-body validation."
 phase_line: "We validate one joint at a time on the bench before we put them together."

@@ -2,7 +2,7 @@
 title: "Hip, three axes on one controller"
 date: 2026-09-01 # month only (date_precision: month); the day just keeps the approved row order
 date_precision: month
-last_modified_at: 2026-11-03 # the day this entry was written on the site (feed updated, sitemap lastmod); set to the go-live day at go-live
+last_modified_at: 2026-12-10 # the day this entry went live on the site (feed updated, sitemap lastmod)
 kind: bench
 evidence: hardware
 joints: ["Hip"]
@@ -21,7 +21,7 @@ links:
   - text: "All updates →"
     url: "/updates/"
 corrections: []
-backfilled: true
+backfilled: "November 2026"
 section: updates
 entry_page: true
 sheet: Update entry

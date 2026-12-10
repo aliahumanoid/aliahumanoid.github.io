@@ -2,7 +2,7 @@
 title: "Development drop; software moves to GPLv3"
 date: 2026-07-01 # month only (date_precision: month); the day just keeps the approved row order
 date_precision: month
-last_modified_at: 2026-11-03 # the day this entry was written on the site (feed updated, sitemap lastmod); set to the go-live day at go-live
+last_modified_at: 2026-12-10 # the day this entry went live on the site (feed updated, sitemap lastmod)
 kind: release
 evidence: document
 summary: "Firmware and host software: GNU GPLv3 from the July 2026 release; earlier snapshots were MIT and stay MIT. Protocol specifications: MIT."
@@ -20,7 +20,7 @@ links:
   - text: "All updates →"
     url: "/updates/"
 corrections: []
-backfilled: true
+backfilled: "November 2026"
 section: updates
 sheet: Update entry
 ---
