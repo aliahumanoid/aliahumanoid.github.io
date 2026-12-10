@@ -18,12 +18,14 @@ twitter:
   username: AliaHumanoid
   card: summary_large_image
 logo: /assets/logo.png
-# Old OG image URL, kept as the default card until a real-image crop replaces it
+# Default share card (pages without their own image.share): the design-model drawing, 1200x630 JPEG.
+# The old card /assets/human-scale-overlay-lateral.png stays in place for links that still point to it.
+# A crop of a real photo of the mounted leg replaces this card when there is one.
 image:
-  path: /assets/human-scale-overlay-lateral.png
-  w: 3840
-  h: 2054
-  alt: "CAD render, side view: the lower leg drawn inside a human outline."
+  path: /assets/media/design_sheet-share.jpg
+  w: 1200
+  h: 630
+  alt: "Line drawing of the design model of both legs: lateral, front and three-quarter views, a hip detail, and the Alia logo in the title block."
 
 markdown: kramdown
 permalink: /updates/:year/:month/:title/

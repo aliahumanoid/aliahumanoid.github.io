@@ -54,7 +54,7 @@ sheet: Project
           <figure class="fig">
             {% include dim.html n=1 %}
             <div class="frame">
-              {% include media-img.html slot="scale_render" sizes="(min-width: 80rem) 48rem, 100vw" %}
+              {% include media-img.html slot="scale_render" sizes="(min-width: 80rem) 774px, (min-width: 60.5rem) calc(100vw - 506px), 100vw" %}
             </div>
             <figcaption>{% include caption-rail.html slot="scale_render" %}</figcaption>
           </figure>
@@ -68,6 +68,13 @@ sheet: Project
         </div>
         <div class="prj-sec-body">
           <p>The ankle, the knee and two of the three hip axes are driven by antagonistic motor pairs that pull tendons; the hip's axial roll is driven directly by one motor. The structure is 3D-printed PA12 nylon with pin-and-bushing joints and UHMWPE tendons. A host computer streams impedance targets at 50 Hz over CAN to one controller per joint.</p>
+          <figure class="fig">
+            {% include dim.html n=2 %}
+            <div class="frame">
+              {% include media-img.html slot="design_sheet" sizes="(min-width: 80rem) 774px, (min-width: 60.5rem) calc(100vw - 506px), 100vw" %}
+            </div>
+            <figcaption>{% include caption-rail.html slot="design_sheet" %}</figcaption>
+          </figure>
         </div>
       </section>
 
