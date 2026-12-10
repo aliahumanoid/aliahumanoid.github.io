@@ -7,7 +7,7 @@ footer_line: "Software: GPLv3 · Protocol specifications: MIT · Hardware files:
 # Values may carry <span class="tv"> markers; they print unescaped.
 rows:
   - layer: "Firmware and host software"
-    licence: "GNU GPLv3 from the July 2026 release; earlier snapshots were MIT and stay MIT"
+    licence: "GNU GPLv3 from the July 2026 release; earlier snapshots were MIT and stay MIT. Vendored third-party code keeps its own licence (the CAN controller library: GNU LGPL 2.1 or later)"
     practice: "Commercial use is allowed; modified versions must stay GPLv3"
   - layer: "Protocol specifications"
     licence: "MIT"

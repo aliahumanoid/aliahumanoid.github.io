@@ -78,7 +78,7 @@ Torque is clamped at each motor's limit in the model, so it never goes above it;
 
 ## What did not work, limits {#limits}
 
-- Still in simulation: a checkpoint before the hardware test.
+- Still in simulation: not tested on hardware.
 - Hip roll, the hip's axial rotation, direct-drive at 7 N·m, is still the tightest joint.
 - A few brief ankle speed spikes above rated speed remain in unloaded swing, with no load on the joint.
 - One shove size, 0.4 m/s, and the right-leg joints only.

@@ -1,51 +1,30 @@
 # Alia – Humanoid Design | Website
 
-Static website for Alia - Humanoid Design, focused on Phase 0 public validation of lower-body humanoid mechanics.
+Source of https://aliahumanoid.com: a dated record of what we have shown on the bench and in simulation, with the conditions and the limits of each result.
 
-**Live URL**: https://aliahumanoid.com
+## Deploy
 
-## 🚀 Deploy
+GitHub Pages builds the site from the `main` branch with Jekyll (no plugins). A push to `main` deploys it. `CNAME` keeps the custom domain.
 
-Hosted on GitHub Pages. Push to `main` branch triggers automatic deployment.
+## Structure
 
-## 📁 Structure
+- `_data/status.yml`: the living status (parts table, «Next», «Not shown yet»); Home and Status render from it
+- `_data/media.yml`, `_data/licences.yml`, `_data/nav.yml`: captions and alts, the licence table, the navigation
+- `_posts/`: dated entries (what we tested, conditions, what we measured, what did not work)
+- `_layouts/`, `_includes/`: page templates; `index.html`, `status/`, `updates/`, `project/`, `notes/`: pages
+- `notes/deterministic-boot-offset-reconstruction.html`: the July 2026 technical note, kept as published
+- `assets/css/site.css`, `assets/js/site.js`, `assets/media/`, `assets/fonts/`
+- `feed.xml`, `sitemap.xml`: own templates (entries dated to the month never get an invented day)
 
-```
-/
-├── index.html          # Landing page
-├── style.css           # Styles
-├── README.md           # This file
-└── assets/
-    ├── logo.png        # Logo
-    └── hero.png        # Hero image
-```
+## Design
 
-## 🎨 Design
+- Fonts self-hosted, SIL OFL: IBM Plex Sans and Mono; Inter for the July 2026 note only
+- No cookies, no analytics, no third-party requests before a YouTube video is played
 
-- **Font**: Inter (Google Fonts)
-- **Colors**: `#1a2332` (dark), `#2a3441` (panel), `#ffffff` (text)
-- **Layout**: Responsive, mobile-first
+## Licences
 
-## 🔗 Links
-
-- **Email**: info@aliahumanoid.com
-- **YouTube**: https://www.youtube.com/@aliahumanoid  
-- **X**: https://x.com/aliahumanoid
-
-## ✅ Features
-
-- Single-page responsive design
-- Tendon-driven actuation highlighted as key differentiator
-- Phase 0 credibility-first positioning
-- Repository / milestone log / issue-reporting links
-- Release path aligned with current public documentation
-
-## 🛠️ Development
-
-- Edit content: `index.html`
-- Modify styles: `style.css` (CSS variables in `:root`)
-- Update fonts: Google Fonts import in CSS
+See the licence table on https://aliahumanoid.com/project/#licences.
 
 ---
 
-**Alia – Humanoid Design** • *Mechanics. Form. Motion.* 
+**Alia – Humanoid Design** • *Mechanics. Form. Motion.*
