@@ -11,6 +11,18 @@
 # image.alt), only when image.share is set; a YouTube entry's thumbnail uses this slot's alt.
 # The build stops on purpose (ERROR-media-slot-not-in-media.yml) when a page or include asks for a slot that is not here,
 # and (ERROR-caption-rail-has-no-text) when a rail would print empty.
+leg_walk_169:
+  w: 1600
+  h: 900
+  kind: hardware
+  alt: "Frame from the video: the right leg hangs from a stand with its foot off the ground; beside it a 3D model of the leg shows the commanded motion, three curves show commanded and measured angles, bars show how hard each motor pulls, and a line shows the power used."
+  rail: &leg_walk_rail "Right leg: hip, knee and ankle, pulled by tendons · Hanging from a stand, foot off the ground · slow walk, 1 km/h, real time · Dec 2026"
+leg_walk_hero:
+  w: 864
+  h: 1080
+  kind: hardware
+  alt: "The right leg hangs from a stand in front of a grey panel, its foot off the ground, and swings its hip, knee and ankle through a slow walking motion."
+  rail: *leg_walk_rail
 hip_poster_169:
   w: 1080
   h: 608
