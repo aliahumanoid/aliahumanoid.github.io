@@ -171,6 +171,7 @@ figcaption{align-items:baseline;justify-content:space-between;gap:4px 16px;borde
 .licence-table th:nth-child(2){width:40%}
 .table-wrap{max-width:48rem}
 .table-wrap table{min-width:24rem}
+.table-wrap .fit{min-width:0}
 .table-wrap th,.table-wrap td{padding-block:10px}
 .table-wrap .num{text-align:right}
 .table-wrap td.num{font-size:15px}

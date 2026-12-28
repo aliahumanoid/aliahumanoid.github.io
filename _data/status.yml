@@ -17,16 +17,16 @@
 # Home and Status print it through _includes/last-updated.html as <time datetime="2026-11-06">2026-11-06</time>.
 # Placeholder until the first check (any value containing YYYY): written with HTML entities so it renders as
 # <YYYY-MM-DD>, printed unescaped inside <span class="tv">. Anything else (e.g. "Nov 2026") stops the build.
-updated: 2026-12-10
+updated: 2026-12-28
 
 phase: "Phase 0: public lower-body validation."
 phase_line: "We validate one joint at a time on the bench before we put them together."
 
 # Home hero: post filename without extension (_posts/<hero_entry>.md). The hero figure is that entry's
 # clip.slot (else image.slot), with alt, size, kind and rail from _data/media.yml; «Numbers →» goes to the entry.
-hero_entry: "2026-06-04-walking-gait-12-dof-legs"
+hero_entry: "2026-12-28-right-leg-slow-walk-hanging"
 # Optional: the hero figure's slot when it is not the entry's own (a clip plays when /assets/media/<slot>.mp4 exists).
-hero_slot: "sim_walk_hero"
+hero_slot: "leg_walk_hero"
 
 # State definitions, printed in this order on Status. The symbol is shape, never colour alone; it is
 # aria-hidden next to the text. The parts table, the proof line and the «Not shown yet» marks (key not-shown)
@@ -87,8 +87,8 @@ parts:
     drive: "The joints above, mounted together"
     state: bench
     state_label: "On the bench."
-    detail: "Hip, knee and ankle mounted together on a gantry; bench tests in progress"
-    entry: ""
+    detail: "Hanging from a gantry, foot off the ground: hip, knee and ankle move together through a slow human walk"
+    entry: "2026-12-28-right-leg-slow-walk-hanging"
   - name: "Walking"
     dof: ""
     drive: ""
@@ -98,7 +98,7 @@ parts:
     entry: "2026-06-04-walking-gait-12-dof-legs"
 
 # Printed after <strong>Next, in order, no dates:</strong> on Home and Status (a list would be joined with "; ").
-next_in_order: "the right leg, filmed moving through a slow walk on the gantry; then the left side."
+next_in_order: "the left side."
 
 # Short licence line: under the status table on Home, at the foot of Status. No default: it prints as written
 # (the footer uses licences.yml footer_line).
@@ -111,12 +111,11 @@ proof_line:
   - state: bench
     text: "Hip on the bench"
   - state: simulation
-    text: "Walking: simulation only"
+    text: "Walking on the ground: simulation only"
 
 # Not shown yet. Status lists the items; Home joins them with a space after «Not shown yet:».
 not_shown:
   - "the three hip axes validated together;"
-  - "hip, knee and ankle on one host;"
   - "walking on hardware;"
   - "transfer from simulation to hardware, which first needs a foot sole, power boards at scale and batteries;"
   - "a high-current stress test of the power board."
